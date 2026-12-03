@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Surbee Studio</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("nerdy-site-theme"); } catch (e) {}
+    if (t !== "ink" && t !== "ink-dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "ink-dark" : "ink";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Surbee Studio</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Light or dark page">☀</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p class="lead">This page doesn&rsquo;t exist or has moved.</p>
+      <div class="cta">
+        <a class="btn primary" href="/nerdy-pdf/">Nerdy PDF</a>
+        <a class="btn" href="/">Surbee Studio home</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Surbee Studio</div>
+</footer>
+
+<script src="/theme.js"></script>
+</body>
+</html>

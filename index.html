@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surbee Studio</title>
+<meta name="description" content="Apps from Surbee Studio, including Nerdy PDF, a free PDF reader designed for calm, long reading.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://studio.surbeeapp.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Surbee Studio">
+<meta property="og:title" content="Surbee Studio">
+<meta property="og:description" content="Apps from Surbee Studio, including Nerdy PDF, a free PDF reader designed for calm, long reading.">
+<meta property="og:url" content="https://studio.surbeeapp.com/">
+<script>
+  // Theme before first paint (same choice as the Nerdy PDF page).
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("nerdy-site-theme"); } catch (e) {}
+    if (t !== "ink" && t !== "ink-dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "ink-dark" : "ink";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Surbee Studio</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Light or dark page">☀</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Surbee Studio</h1>
+      <p class="lead">Calm, simple apps.</p>
+    </div>
+  </div>
+
+  <section class="apps wrap" aria-labelledby="apps-title">
+    <h2 id="apps-title">Apps</h2>
+    <div class="cards">
+      <a class="card" href="/nerdy-pdf/">
+        <img src="/nerdy-pdf/images/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h3>Nerdy PDF</h3>
+          <p>A free PDF reader designed for calm, long reading: scholarly articles, books and Bible study.</p>
+          <div class="meta"><span>Windows · Mac · Free</span><span class="more">Learn more &rarr;</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Surbee Studio</div>
+</footer>
+
+<script src="/theme.js"></script>
+</body>
+</html>

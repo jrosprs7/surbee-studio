@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerdy PDF: a calm PDF and e-book reader for Bible study</title>
+<meta name="description" content="A free, calm PDF and e-book reader for Windows and Mac. Point at a Bible verse and it's there. Soft page colors, crisp black & white scans, highlights and notes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/icon.webp" type="image/webp">
+<link rel="canonical" href="https://studio.surbeeapp.com/nerdy-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Surbee Studio">
+<meta property="og:title" content="Nerdy PDF: a calm reader for long reading">
+<meta property="og:description" content="A free PDF reader designed for calm, long reading: scholarly articles, books and Bible study. For Windows and Mac.">
+<meta property="og:url" content="https://studio.surbeeapp.com/nerdy-pdf/">
+<meta property="og:image" content="https://studio.surbeeapp.com/nerdy-pdf/images/icon.webp">
+<meta property="og:image:alt" content="The Nerdy PDF logo: a pixel-art chipmunk with glasses holding a coffee mug.">
+<meta name="twitter:card" content="summary">
+<script>
+  // Theme before first paint: the visitor's choice from the ☀ / 🌙 button, otherwise the system setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("nerdy-site-theme"); } catch (e) {}
+    if (t !== "ink" && t !== "ink-dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "ink-dark" : "ink";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+/* Look: the Surbee design system (https://claude.ai/artifact/XDShr4LDwu791WddfUBQBL), themes Pure Ink (`ink`) and
+   Pure Ink (dark) (`ink-dark`), the same themes as the app. Colors, radii, shadows and the paper grain are its tokens;
+   the grain is its one fixed full-window layer of a seamless 64px tile (body::after), and screenshots stay plain
+   (`no-grain`). Type is its system UI stack; sizes are larger than the app's because this is a web page to read. */
+:root, :root[data-theme="ink"] {
+  --bg: #d6d6d3; --panel: #f8f8f6; --panel2: #ededeb; --line: #b8b8b4;
+  --ink: #0e0e0e; --muted: #454545; --accent: #0e0e0e; --onAccent: #f8f8f6;
+  --accentSoft: rgba(14,14,14,.14); --accentTint: rgba(14,14,14,.07); --field: #fcfcfb;
+  --shadow-float: 0 18px 50px rgba(0,0,0,.18); --shadow-logo: 0 2px 8px rgba(0,0,0,.25);
+  color-scheme: light;
+}
+:root[data-theme="ink-dark"] {
+  --bg: #0a0a0a; --panel: #131313; --panel2: #1b1b1b; --line: #353535;
+  --ink: #f5f5f3; --muted: #a3a3a0; --accent: #f5f5f3; --onAccent: #0a0a0a;
+  --accentSoft: rgba(245,245,243,.16); --accentTint: rgba(245,245,243,.07); --field: #0e0e0e;
+  --shadow-float: 0 18px 50px rgba(0,0,0,.6); --shadow-logo: 0 2px 8px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+:root {
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-win: 3px; --radius-btn: 7px; --radius-pop: 8px; --radius-logo: 9px; --radius-pill: 999px;
+}
+
+/* Paper grain (design system): one fixed layer over the whole window, no second copy anywhere. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  background-repeat: repeat; background-size: 64px 64px;
+  background-image: url("data:image/png;base64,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");
+}
+:root[data-theme="ink-dark"] body::after { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAAwYJDA8TFhkcHyIlKCsudK0EyQAABuBJREFUeNoFwdtuG8cZAOD/n5HEgyzuzKwkknYozixlS3ZtaXfl1EGLNqTsAAnauraRm1wUSAP0ffoMfYEW6FVvajdAgyCFdWpjSbbD3aVskRQt7i5p8yRxp98HnNw3Xcps4QA+tpgAan9M6Mz2DFShhqpCC9Zp89Y00actAunDX9ycnz06BdAnUA4uwlvDHKIBELndmUtfNvDTZ4kd8155x6j9LbYWThYaGslmTPxLxvtGfEm6W8kusf2w3NPGoz8zGZCEWs1hE0W8eZrP0dRM14qKh2O7LePMP9QQ83qEAg1G6j1Dh7jSTyCyA76wL6PenUaCak+XaeE0TJ3qNS9vrUUFzuYPJwmF9Hg0hmhNFydZkA/k4pYJjwWTuA0W3GfgOC6VlFgcCZO4tUtu7xGSaKNvRGUWBa43ZTFIX/c+pef8KXLMQX+hf760ALkoKKugTjQ3WLDSL+2HoquQR+Y7t3EuIYwEk3s6+v2J/KuGMuv5K6hPABV9bZb32ZR7q/WyD+U40lg9MHKRDDCOb1MadWkqd2+3FF5LulikZ8sz+aixxL1sMB5Uh69n6dLwceCvz39obXifvDZmdeaGgI1GvQCZubGXWXlJvxi90Nnd/Ej9kM4uHYl0OKl3oNAW6CFhRgz0MCx21q7+d3M4ilKvVqCHqfnScXtzGNhkMIYgBatO7WNACdSqEZcAtzkKdF26RYAD1iRyCO1Gb8V63luQvh30kl5pdSd5X/IV95j2EURFSLMq6QynwqKCQE0hKAsVYato0SpsSRuuC6hW0DG5qqgZQHOVoaCK24iWoC3o/eZNqxJq82icj05Nrm9757fGEZ+b6Eo6aaN6f8UnOqG5SEFIFuLywYr99wUJJ5r1L8x6jYq3kL05vpJPQassorWjDI8OHDgu6BSZGc/xXaioikDyR0KJrUCSu9tILCTElK6NFhMugLAUYzBDa8SaVQ7gN6a0FKJJeY0sKUZl4Tj65diAYZRKMS9tRjufxCTgNzQx/HvF7gUF2l3+X58NPu93cI11PnzV3+GazZ2NckG22ewM6HgTlov5ozv/1J97rcag+DTJjvJnIxVlwci0c1ep3I+HjZT10zz/vthyJil+lh+Xh1f3R0lfZ8x0QPvKTD3yx82i5vW7O/no/NI+xNjToverq/vT4hAcBRassqoSjqpJ5OQBXURTUC5MQBeeIHLmOZ5GDEEsfPgIjGfVIDKQhPHCQF/OzFPVtPWrweir4/XMKJ+8mjuZYHCzWRi3S+9+VhzOxYAmsb9Wn4EFLhKHUKaUktR2FLEJVJxFIE+4SSSzpSlciopRm0ClRoEq07EqQNDyWRKLhOQgfP/rMMBSTz4z4oc+nOgoF6kycoMBkAO94lvd0EwiBMMg9bmPcuxbrlXo0fWzRnbUKkDLaZrlLmduLsB0XArONJ8bRW1G04VUXYE/dHfWB+9w+K7espan0DEKgdFng/yExsPizcMMGafZS5kUouv5mwFOM9Egru4XvGtRD4grGXEspPcdk3DT3IJHYDOp7hPgNSIU2EjYNtRElTL1BJnDKK1UtjmX3K4g2xKg+ANCKswhSG0QD0A94RKoWrSt+5SYilEx/nFzLWqnGAP/S+Mn6LRi2Fjdu7HPwlAOOhMarmc6h+ZmcG8SFv/t81tRso5vXrL+zbNTYpz/tkXpKO+x4VF2PzVKk7EeNqeDtfnUu/yL9PCbfv7bdazuxZahpo0dCobBGkxO93VESwHJWc956B7Qk6LjwXdt3tq88TI8m117erIG5u/6qY1296JA4BwUYbyC1ARpcddF/BLh+vYMc9QsfwxIbKhIywbhMMsEzmhtdZa62/CI2IqZSE1iISfx1LC60epzSdTrxkrUS9Dd2/B6MjFDw0OUGAqApH8uSR0Ww2nlTmPXsHbcEIMpWiuMWi/zgW6T7pPvN83UqXF7+T++mkTFVsoodNjc3gikTbY5ExW6BYoufsZACqjhEuGLzJbCptQcVb7L1vDHcmoy380/n0i/QAfSf9g/TTfC9T6juvP2rt+qu0fjfqnJOL1B5AvR+XCcq1R4+tAAmv35m/eTAaRmcsaxOoHpq0+PtrrL11q6vJO83Ui3aSFOhNG74c1OiqdiRU7kv3Szk86zt8lZefY400YUGDI57ZFLAF/6JOERKfvi/Ou/SL9EuKbVw3veZOkgWXvTdtlxhcypdfHCSDKHo1CKwaiJrrHXK/nbuwagJ5iPuhzkiHlBTja0p99fcejo8CoOL7xMFtiVQXE4UID9YemiLl8Uot4ffuA0m2l/mD48HiVjPxFthqeA1ye+gflbw/7VZxt7ICQwgCpsXf/TNqBiprOFyrIBt1OPQAnxf4kGCZJFs3OHAAAAAElFTkSuQmCC"); }
+.no-grain { position: relative; z-index: 9001; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--ui); overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Top bar (panel2 strip, line under it) */
+.top { position: sticky; top: 0; z-index: 9050; background: var(--panel2); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: .2px; text-decoration: none; margin-right: auto; }
+.brand img { width: 30px; height: 30px; border-radius: var(--radius-btn); }
+.top-dl { font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--radius-btn); }
+.top-dl:hover { color: var(--ink); background: var(--accentTint); }
+.theme-btn {
+  font: inherit; font-size: 15px; line-height: 1; cursor: pointer; padding: 0;
+  width: 34px; height: 30px; border-radius: var(--radius-btn);
+  background: var(--field); color: var(--ink); border: 1px solid var(--line);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+/* Hero */
+.hero { padding: 64px 0 52px; text-align: center; }
+.hero .icon { width: 104px; height: 104px; border-radius: 22px; margin: 0 auto 22px; box-shadow: var(--shadow-logo); }
+h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5px; margin: 0 auto 14px; max-width: 16ch; }
+.lead { font-size: 20px; color: var(--muted); max-width: 30em; margin: 0 auto 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: var(--radius-btn); border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--onAccent); border-color: var(--accent); }
+.btn.primary:hover { opacity: .88; }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+
+/* Features: a short title, one sentence, one picture */
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: center; padding: 44px 0; }
+.feature h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
+.feature p { margin: 0; color: var(--muted); font-size: 18px; }
+.feature p b { color: var(--ink); font-weight: 600; }
+.shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-pop); overflow: hidden; background: var(--panel); box-shadow: var(--shadow-float); }
+
+/* Before → after pair (colored scans): two pictures of the same page, an arrow between; stacked with ↓ on phones */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.pair figcaption { text-align: center; font-size: 12px; padding: 6px 8px; color: var(--ink); font-weight: 600; border-top: 1px solid var(--line); background: var(--panel2); }
+.arrow { display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.arrow svg { width: 28px; height: 28px; }
+
+/* Bible verses: page on the left, the card enlarged on the right, a dotted line from the reference to it */
+.verses { padding: 44px 0; }
+.center-text { text-align: center; max-width: 36em; margin: 0 auto 28px; }
+.center-text h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
+.center-text p { margin: 0; color: var(--muted); font-size: 18px; }
+.center-text b { color: var(--ink); font-weight: 600; }
+.verse-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: center; position: relative; }
+.imgbox { position: relative; }
+.mark-ref { position: absolute; left: 40.6%; top: 30.6%; width: 11.6%; height: 4.6%; border: 2.5px solid #c0392b; border-radius: 6px; pointer-events: none; }
+.popup-zoom { margin: 0; border-radius: 12px; overflow: hidden; border: 1.5px solid #d9b866; box-shadow: var(--shadow-float); background: #f6eccb; }
+.verse-link { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 9003; }
+.verse-link line { stroke: #c0392b; stroke-width: 2.5; stroke-dasharray: 6 5; }
+.verse-link circle { fill: #c0392b; }
+@media (max-width: 899px) {
+  .verse-row { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+}
+
+/* Close-up strip under a before/after pair (Easy on the eyes) */
+.closeup { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 10px 12px; }
+.closeup img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.closeup-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.closeup-arrow { color: var(--ink); font-size: 18px; }
+@media (max-width: 700px) {
+  .closeup { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .closeup-arrow { transform: rotate(90deg); }
+}
+
+/* Text-only feature (E-books): centered, one column */
+.band { text-align: center; max-width: 34em; margin: 0 auto; padding: 44px 0 52px; }
+.band-icon { width: 40px; height: 40px; color: var(--ink); margin: 0 auto 12px; display: block; }
+.band h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
+.band p { margin: 0; color: var(--muted); font-size: 18px; }
+.band p b { color: var(--ink); font-weight: 600; }
+
+/* One line for everything else */
+.also { padding: 30px 0 34px; text-align: center; color: var(--muted); font-size: 16px; }
+.also b { color: var(--ink); font-weight: 600; }
+
+/* Download */
+#download { padding: 52px 0 60px; }
+#download h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 24px; text-align: center; }
+.downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 760px; margin: 0 auto; }
+.dl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.dl .req { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+.dl details { font-size: 14px; color: var(--muted); }
+.dl summary { cursor: pointer; color: var(--muted); }
+.dl summary:hover { color: var(--ink); }
+.dl ol { margin: 6px 0 0; padding-left: 20px; }
+.dl li { margin: 2px 0; }
+.dl b { color: var(--ink); }
+
+footer { border-top: 1px solid var(--line); padding: 22px 0 32px; font-size: 13px; color: var(--muted); background: var(--panel2); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+footer img { width: 22px; height: 22px; border-radius: 5px; }
+footer .studio-link { margin-left: auto; color: var(--muted); }
+footer .studio-link:hover { color: var(--ink); }
+
+@media (min-width: 700px) {
+  .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .feature { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+  .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .feature.flip > .text { order: 2; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 40px 0 34px; }
+  .hero .icon { width: 80px; height: 80px; border-radius: 17px; }
+  .lead { font-size: 18px; }
+  .feature { padding: 32px 0; gap: 18px; }
+  .feature p { font-size: 17px; }
+  .cta .btn { width: 100%; }
+}
+@media (max-width: 700px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .arrow svg { width: 36px; height: 36px; transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/icon.webp" alt="" width="30" height="30">Nerdy PDF</a>
+    <a class="top-dl" href="#download">Download</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Light or dark page">☀</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="icon" src="images/icon.webp" alt="The Nerdy PDF logo: a pixel-art chipmunk with glasses holding a coffee mug, with a red PDF badge, on a sage-green square." width="104" height="104">
+      <h1>A calm reader for long reading.</h1>
+      <p class="lead">A free PDF reader designed for calm, long reading: scholarly articles, books and Bible study.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          Download for Windows</a>
+        <a class="btn" href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Mac.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          Download for Mac</a>
+      </div>
+      <p class="fine">Free · Updates itself</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="wrap" id="features">
+
+    <section class="feature" aria-labelledby="f1">
+      <div class="text">
+        <h2 id="f1">Easy on the eyes</h2>
+        <p><b>Warm gray paper</b> softens the glaring white page and the hard black ink, and <b>Soft text</b> smooths the edges of the letters. <b>Dim</b> and <b>Night</b> are there too.</p>
+      </div>
+      <div>
+        <div class="pair">
+          <figure class="shot no-grain">
+            <img src="images/warmgray-before.webp" width="1172" height="928" alt="Page 39 of an article by Larry W. Hurtado as it normally looks: hard black text on bright white.">
+            <figcaption>Original</figcaption>
+          </figure>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></div>
+          <figure class="shot no-grain">
+            <img src="images/warmgray-after.webp" width="1172" height="928" alt="The same page on Warm gray paper with Soft text: soft gray-beige paper and dark gray letters with smoother edges.">
+            <figcaption>Warm gray paper</figcaption>
+          </figure>
+        </div>
+        <div class="closeup no-grain">
+          <span class="closeup-label">Close up</span>
+          <img src="images/warmgray-closeup-before.webp" width="306" height="40" alt="Close up of a few words in the original: hard black edges.">
+          <span class="closeup-arrow" aria-hidden="true">&rarr;</span>
+          <img src="images/warmgray-closeup-after.webp" width="306" height="40" alt="The same words with Warm gray paper and Soft text: softer letter edges.">
+        </div>
+      </div>
+    </section>
+
+    <section class="verses" aria-labelledby="f2">
+      <div class="center-text">
+        <h2 id="f2">Bible verses as you read</h2>
+        <p>Point at a reference like <b>2 Kgs 11:14&ndash;20; 23:30</b> and the verses are there, even short ones like 22:35. KJV, WEB and BSB work offline.</p>
+      </div>
+      <div class="verse-row" id="verse-row">
+        <figure class="shot no-grain">
+          <div class="imgbox"><img src="images/verse.webp" width="2400" height="1520" loading="lazy" alt="A page of a scholarly book on John and Jesus (John, Jesus, and History, vol. 2, page 145) in Nerdy PDF. The reference 2 Kgs 11:14&ndash;20; 23:30 is open in a small card with the verses from the King James Version."><span class="mark-ref" id="verse-ref"></span></div>
+        </figure>
+        <figure class="popup-zoom no-grain" id="verse-zoom"><img src="images/verse-popup.webp" width="636" height="636" loading="lazy" alt="The card enlarged: 2 Kings 11:14 to 17 in the King James Version, with the translation menu and buttons in its header."></figure>
+        <svg class="verse-link" aria-hidden="true"><line id="verse-line"/><circle id="verse-dot" r="4"/></svg>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f3">
+      <div class="text">
+        <h2 id="f3">Colored scans in crisp black &amp; white</h2>
+        <p>One click on <b>B&amp;W</b> turns a yellowed scan into black text on white. Your file is never changed.</p>
+      </div>
+      <div class="pair">
+        <figure class="shot no-grain">
+          <img src="images/scan-before.webp" width="900" height="1569" loading="lazy" alt="Page 212 of Keil&rsquo;s 1872 commentary on the First Book of the Kings as scanned: yellowed paper with brownish text.">
+          <figcaption>Scanned page</figcaption>
+        </figure>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></div>
+        <figure class="shot no-grain">
+          <img src="images/scan-after.webp" width="900" height="1569" loading="lazy" alt="The same page with B&amp;W on: pure black text on white.">
+          <figcaption>With B&amp;W on</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="f4">
+      <svg class="band-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12"/><path d="M8 8h6M8 11h4"/></svg>
+      <h2 id="f4">E-books too</h2>
+      <p>Open <b>EPUB</b> books next to your PDFs, with the same verse pop-ups.</p>
+    </section>
+  </div>
+
+  <hr class="rule">
+
+  <p class="also wrap"><b>Also:</b> highlights and notes · fill in PDF forms · search scanned pages · tabs · light or dark</p>
+
+  <hr class="rule">
+
+  <section id="download" aria-labelledby="dl-title">
+    <div class="wrap">
+      <h2 id="dl-title">Get Nerdy PDF</h2>
+      <div class="downloads">
+        <div class="dl">
+          <a class="btn primary" href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Setup.exe">Download for Windows</a>
+          <p class="req">Windows 10 or 11</p>
+          <details>
+            <summary>Windows shows a warning?</summary>
+            <ol>
+              <li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+            </ol>
+          </details>
+        </div>
+        <div class="dl">
+          <a class="btn primary" href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Mac.dmg">Download for Mac</a>
+          <p class="req">macOS 13 or newer, Apple Silicon and Intel</p>
+          <details>
+            <summary>First time on a Mac?</summary>
+            <ol>
+              <li>The Mac says “Nerdy PDF.app” Not Opened. Click <b>Done</b>.</li>
+              <li>Open <b>System Settings ▸ Privacy &amp; Security</b> and click <b>Open Anyway</b>.</li>
+              <li>Enter your password or use Touch ID. Only once.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="images/icon.webp" alt="" width="22" height="22">
+    <span>Nerdy PDF · free to download and use</span>
+    <span>The Bible texts are in the public domain.</span>
+    <a class="studio-link" href="/">More from Surbee Studio</a>
+  </div>
+</footer>
+
+<script>
+  // Bible verses: draw the dotted line from the reference on the page to the enlarged card (right, or below on phones).
+  (function () {
+    var row = document.getElementById("verse-row");
+    function draw() {
+      var b = row.getBoundingClientRect(), r = document.getElementById("verse-ref").getBoundingClientRect(), z = document.getElementById("verse-zoom").getBoundingClientRect();
+      var side = z.left > r.right;
+      var x1 = (side ? r.right : r.left + r.width / 2) - b.left, y1 = (side ? r.top + r.height / 2 : r.bottom) - b.top;
+      var x2 = (side ? z.left : z.left + z.width / 2) - b.left, y2 = (side ? z.top + 40 : z.top) - b.top;
+      var l = document.getElementById("verse-line"); l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+      var d = document.getElementById("verse-dot"); d.setAttribute("cx", x2); d.setAttribute("cy", y2);
+    }
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(row);
+    addEventListener("load", draw); addEventListener("resize", draw); draw();
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.getElementById("theme-btn");
+    var root = document.documentElement;
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var isDark = function () { return root.getAttribute("data-theme") === "ink-dark"; };
+    var show = function () {
+      btn.textContent = isDark() ? "🌙" : "☀";
+      btn.title = isDark() ? "Switch to the light page" : "Switch to the dark page";
+      btn.setAttribute("aria-label", btn.title);
+    };
+    btn.addEventListener("click", function () {
+      var t = isDark() ? "ink" : "ink-dark";
+      root.setAttribute("data-theme", t);
+      try { localStorage.setItem("nerdy-site-theme", t); } catch (e) {}
+      show();
+    });
+    mq.addEventListener("change", function () {
+      var saved = null;
+      try { saved = localStorage.getItem("nerdy-site-theme"); } catch (e) {}
+      if (!saved) { root.setAttribute("data-theme", mq.matches ? "ink-dark" : "ink"); show(); }
+    });
+    show();
+  })();
+</script>
+</body>
+</html>
