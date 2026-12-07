@@ -163,6 +163,11 @@ h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5
 .dl ol { margin: 6px 0 0; padding-left: 20px; }
 .dl li { margin: 2px 0; }
 .dl b { color: var(--ink); }
+/* First-time steps: each step's sentence with its picture under it (marks in neon green) */
+.dl { align-self: start; }
+.dl .steps li { margin: 0 0 14px; }
+.dl .steps li span { display: block; margin-bottom: 6px; color: var(--ink); }
+.dl .steps img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
 
 footer { border-top: 1px solid var(--line); padding: 22px 0 32px; font-size: 13px; color: var(--muted); background: var(--panel2); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
@@ -305,8 +310,11 @@ footer .studio-link:hover { color: var(--ink); }
           <p class="req">Windows 10 or 11</p>
           <details>
             <summary>Windows shows a warning?</summary>
-            <ol>
-              <li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <ol class="steps">
+              <li><span>Click <b>More info</b>.</span>
+                <img src="images/steps-win-1.svg" width="480" height="320" loading="lazy" alt="The blue Windows warning, Windows protected your PC, with the More info link marked."></li>
+              <li><span>Click <b>Run anyway</b>.</span>
+                <img src="images/steps-win-2.svg" width="480" height="320" loading="lazy" alt="The same warning after More info, showing Nerdy-PDF-Setup.exe, with the Run anyway button marked."></li>
             </ol>
           </details>
         </div>
@@ -315,10 +323,13 @@ footer .studio-link:hover { color: var(--ink); }
           <p class="req">macOS 13 or newer, Apple Silicon and Intel</p>
           <details>
             <summary>First time on a Mac?</summary>
-            <ol>
-              <li>The Mac says “Nerdy PDF.app” Not Opened. Click <b>Done</b>.</li>
-              <li>Open <b>System Settings ▸ Privacy &amp; Security</b> and click <b>Open Anyway</b>.</li>
-              <li>Enter your password or use Touch ID. Only once.</li>
+            <ol class="steps">
+              <li><span>The Mac says “Nerdy PDF.app” Not Opened. Click <b>Done</b>.</span>
+                <img src="images/steps-mac-1.webp" width="1080" height="960" loading="lazy" alt="The Mac message: Nerdy PDF.app Not Opened, with the Done button marked."></li>
+              <li><span>Open <b>System Settings ▸ Privacy &amp; Security</b> and click <b>Open Anyway</b>.</span>
+                <img src="images/steps-mac-2.svg" width="480" height="320" loading="lazy" alt="System Settings with Privacy and Security selected and the Open Anyway button marked."></li>
+              <li><span>Enter your password or use Touch ID. Only once.</span>
+                <img src="images/steps-mac-3.svg" width="480" height="320" loading="lazy" alt="The Mac asks for your password or Touch ID."></li>
             </ol>
           </details>
         </div>
