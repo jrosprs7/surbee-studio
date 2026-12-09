@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotepad: a quiet place to write</title>
+<meta name="description" content="A free writing app for Windows. Write formatted or in Markdown, keep every note as a plain file on your PC, and get earlier versions back from its history.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/icon.webp" type="image/webp">
+<link rel="canonical" href="https://studio.surbeeapp.com/rotepad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Surbee Studio">
+<meta property="og:title" content="Rotepad: a quiet place to write">
+<meta property="og:description" content="A free writing app for Windows. Formatted or Markdown, plain files on your PC, and a history of every note.">
+<meta property="og:url" content="https://studio.surbeeapp.com/rotepad/">
+<meta property="og:image" content="https://studio.surbeeapp.com/rotepad/images/icon.webp">
+<meta property="og:image:alt" content="The Rotepad logo: a cream letter R folded like paper, with a coral leg, on a dark navy square.">
+<meta name="twitter:card" content="summary">
+<script>
+  // Theme before first paint: the visitor's choice from the ☀ / 🌙 button, otherwise the system setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("nerdy-site-theme"); } catch (e) {}
+    if (t !== "ink" && t !== "ink-dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "ink-dark" : "ink";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="/studio.css">
+<style>
+/* Only this page: the app-page parts of the Nerdy PDF page (header icon, hero, features, download, footer). */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.no-grain { position: relative; z-index: 9001; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 30px; height: 30px; border-radius: var(--radius-btn); }
+.top-dl { font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--radius-btn); }
+.top-dl:hover { color: var(--ink); background: var(--accentTint); }
+
+.hero { padding: 64px 0 52px; }
+.hero .icon { width: 104px; height: 104px; border-radius: 22px; margin: 0 auto 22px; box-shadow: var(--shadow-logo); }
+.hero h1 { margin: 0 auto 14px; max-width: 16ch; }
+.hero .lead { margin: 0 auto 28px; }
+.hero .cta { margin-top: 0; }
+.btn { gap: 8px; }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: center; padding: 44px 0; }
+.feature h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
+.feature p { margin: 0; color: var(--muted); font-size: 18px; }
+.feature p b { color: var(--ink); font-weight: 600; }
+.shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-pop); overflow: hidden; background: var(--panel); box-shadow: var(--shadow-float); }
+.shot figcaption { text-align: center; font-size: 12px; padding: 6px 8px; color: var(--ink); font-weight: 600; border-top: 1px solid var(--line); background: var(--panel2); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+/* A feature with its text centered above a full-width picture pair */
+.wide { padding: 44px 0; }
+.center-text { text-align: center; max-width: 36em; margin: 0 auto 28px; }
+.center-text h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
+.center-text p { margin: 0; color: var(--muted); font-size: 18px; }
+.center-text b { color: var(--ink); font-weight: 600; }
+.arrow { display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.arrow svg { width: 28px; height: 28px; }
+
+.also { padding-top: 30px; padding-bottom: 34px; text-align: center; color: var(--muted); font-size: 16px; margin: 0 auto; }
+.also b { color: var(--ink); font-weight: 600; }
+
+#download { padding: 52px 0 60px; }
+#download h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 24px; text-align: center; }
+.downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 380px; margin: 0 auto; }
+.dl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 20px; display: flex; flex-direction: column; gap: 10px; align-self: start; }
+.dl .req { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+.dl details { font-size: 14px; color: var(--muted); }
+.dl summary { cursor: pointer; color: var(--muted); }
+.dl summary:hover { color: var(--ink); }
+.dl ol { margin: 6px 0 0; padding-left: 20px; }
+.dl b { color: var(--ink); }
+.dl .steps li { margin: 0 0 14px; }
+.dl .steps li span { display: block; margin-bottom: 6px; color: var(--ink); }
+.dl .steps img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
+
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+footer img { width: 22px; height: 22px; border-radius: 5px; }
+footer .studio-link { margin-left: auto; color: var(--muted); }
+footer .studio-link:hover { color: var(--ink); }
+
+@media (min-width: 900px) {
+  .feature { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+  .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .feature.flip > .text { order: 2; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 40px 0 34px; }
+  .hero .icon { width: 80px; height: 80px; border-radius: 17px; }
+  .feature { padding: 32px 0; gap: 18px; }
+  .feature p, .center-text p { font-size: 17px; }
+  .wide { padding: 32px 0; }
+  .cta .btn { width: 100%; }
+}
+@media (max-width: 700px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .arrow svg { width: 36px; height: 36px; transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/icon.webp" alt="" width="30" height="30">Rotepad</a>
+    <a class="top-dl" href="#download">Download</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Light or dark page">☀</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="icon" src="images/icon.webp" alt="The Rotepad logo: a cream letter R folded like paper, with a coral leg, on a dark navy square." width="104" height="104">
+      <h1>A quiet place to write.</h1>
+      <p class="lead">A free writing app for Windows. Your notes stay on your PC as plain files, and Rotepad keeps earlier versions of each one.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/jrosprs7/rotepad/releases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          Download for Windows</a>
+      </div>
+      <p class="fine">Free · Works offline · Updates itself</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="wrap" id="features">
+
+    <section class="wide" aria-labelledby="f1">
+      <div class="center-text">
+        <h2 id="f1">Formatted or Markdown</h2>
+        <p>Write with <b>bold</b>, lists and headings as they will look, or switch to the <b>Markdown</b> behind them with one click. Each note is a plain <b>.md</b> file in your Documents folder.</p>
+      </div>
+      <div class="pair">
+        <figure class="shot no-grain">
+          <img src="images/formatted.webp" width="1400" height="718" alt="A note called Garden plan in Rotepad's Formatted view: a heading, a paragraph with a bold word, a bulleted list with one highlighted word, and an italic word.">
+          <figcaption>Formatted</figcaption>
+        </figure>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15m0 0-4-4m4 4-4 4M20 15H5m0 0 4-4m-4 4 4 4"/></svg></div>
+        <figure class="shot no-grain">
+          <img src="images/markdown.webp" width="1400" height="718" alt="The same note in Markdown view: the heading starts with #, the bold word has two asterisks on each side, list items start with a hyphen and the highlighted word has two equals signs on each side.">
+          <figcaption>Markdown</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f2">
+      <div class="text">
+        <h2 id="f2">History and Trash</h2>
+        <p>Rotepad saves as you type and keeps up to <b>25 earlier versions</b> of each note. Open <b>History</b> to read one or restore it as a copy. Delete a note's file and its text waits in the <b>Trash</b> until you restore it.</p>
+      </div>
+      <figure class="shot no-grain">
+        <img src="images/history.webp" width="1400" height="955" loading="lazy" alt="The Note history window for Garden plan: three savepoints with their times and lengths, and the text of the selected earlier version underneath.">
+      </figure>
+    </section>
+  </div>
+
+  <hr class="rule">
+
+  <p class="also wrap"><b>Also:</b> tabs like Notepad · opens .md and .txt files · find · print and save as PDF · spellcheck · light or dark</p>
+
+  <hr class="rule">
+
+  <section id="download" aria-labelledby="dl-title">
+    <div class="wrap">
+      <h2 id="dl-title">Get Rotepad</h2>
+      <div class="downloads">
+        <div class="dl">
+          <a class="btn primary" href="https://github.com/jrosprs7/rotepad/releases">Download for Windows</a>
+          <p class="req">Windows 10 or 11, 64-bit</p>
+          <p class="req">On the page that opens, download <b>Rotepad-…-Setup.exe</b> from the newest release. After that, Rotepad updates itself.</p>
+          <details>
+            <summary>Windows shows a warning?</summary>
+            <ol class="steps">
+              <li><span>Click <b>More info</b>.</span>
+                <img src="images/steps-win-1.svg" width="480" height="320" loading="lazy" alt="The blue Windows warning, Windows protected your PC, with the More info link marked."></li>
+              <li><span>Click <b>Run anyway</b>.</span>
+                <img src="images/steps-win-2.svg" width="480" height="320" loading="lazy" alt="The same warning after More info, showing the Rotepad setup file, with the Run anyway button marked."></li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="images/icon.webp" alt="" width="22" height="22">
+    <span>Rotepad · free to download and use</span>
+    <a class="studio-link" href="/">More from Surbee Studio</a>
+  </div>
+</footer>
+
+<script src="/theme.js"></script>
+</body>
+</html>
