@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CopyCat: simple folder sync and backup</title>
+<meta name="description" content="A free folder sync and backup app for Windows. Copies only changed files, skips build folders automatically, previews every change before copying, and keeps removed files in a trash folder.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/icon.webp" type="image/webp">
+<link rel="canonical" href="https://studio.surbeeapp.com/copycat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Surbee Studio">
+<meta property="og:title" content="CopyCat: simple folder sync and backup">
+<meta property="og:description" content="A free folder sync and backup app for Windows. Incremental copies, build-folder pruning, dry-run previews, and a safe trash folder.">
+<meta property="og:url" content="https://studio.surbeeapp.com/copycat/">
+<meta property="og:image" content="https://studio.surbeeapp.com/copycat/images/icon.webp">
+<meta property="og:image:alt" content="The CopyCat logo: two pixel-art cats side by side, a cream cat in front of a mint-green twin, on a warm off-white square.">
+<meta name="twitter:card" content="summary">
+<script>
+  // Theme before first paint: the visitor's choice from the ☀ / 🌙 button, otherwise the system setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("nerdy-site-theme"); } catch (e) {}
+    if (t !== "ink" && t !== "ink-dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "ink-dark" : "ink";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="/studio.css">
+<style>
+/* Only this page: the app-page parts of the Surbee Studio pages (header icon, hero, features, download, footer). */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.no-grain { position: relative; z-index: 9001; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 30px; height: 30px; border-radius: var(--radius-btn); }
+.top-dl { font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--radius-btn); }
+.top-dl:hover { color: var(--ink); background: var(--accentTint); }
+
+.hero { padding: 64px 0 52px; }
+.hero .icon { width: 104px; height: 104px; border-radius: 22px; margin: 0 auto 22px; box-shadow: var(--shadow-logo); }
+.hero h1 { margin: 0 auto 14px; max-width: 18ch; }
+.hero .lead { margin: 0 auto 28px; }
+.hero .cta { margin-top: 0; }
+.btn { gap: 8px; }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.btn svg.os { width: 15px; height: 15px; }
+.fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: center; padding: 44px 0; }
+.feature h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
+.feature p { margin: 0; color: var(--muted); font-size: 18px; }
+.feature p b { color: var(--ink); font-weight: 600; }
+.shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-pop); overflow: hidden; background: var(--panel); box-shadow: var(--shadow-float); }
+
+.also { padding-top: 30px; padding-bottom: 34px; text-align: center; color: var(--muted); font-size: 16px; margin: 0 auto; }
+.also b { color: var(--ink); font-weight: 600; }
+
+#download { padding: 52px 0 60px; }
+#download h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 24px; text-align: center; }
+.downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 380px; margin: 0 auto; }
+.dl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 20px; display: flex; flex-direction: column; gap: 10px; align-self: start; }
+.dl .req { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+.dl details { font-size: 14px; color: var(--muted); }
+.dl summary { cursor: pointer; color: var(--muted); }
+.dl summary:hover { color: var(--ink); }
+.dl ol { margin: 6px 0 0; padding-left: 20px; }
+.dl b { color: var(--ink); }
+.dl .steps li { margin: 0 0 14px; }
+.dl .steps li span { display: block; margin-bottom: 6px; color: var(--ink); }
+.dl .steps img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
+
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+footer img { width: 22px; height: 22px; border-radius: 5px; }
+footer .studio-link { margin-left: auto; color: var(--muted); }
+footer .studio-link:hover { color: var(--ink); }
+
+@media (min-width: 900px) {
+  .feature { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+  .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .feature.flip > .text { order: 2; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 40px 0 34px; }
+  .hero .icon { width: 80px; height: 80px; border-radius: 17px; }
+  .feature { padding: 32px 0; gap: 18px; }
+  .feature p { font-size: 17px; }
+  .cta .btn { width: 100%; }
+}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/icon.webp" alt="" width="30" height="30">CopyCat</a>
+    <a class="top-dl" href="#download">Download</a>
+    <button class="theme-btn" id="theme-btn" type="button" title="Light or dark page">☀</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="icon" src="images/icon.webp" alt="The CopyCat logo: two pixel-art cats side by side, a cream cat in front of a mint-green twin, on a warm off-white square." width="104" height="104">
+      <h1>Keep folders in sync, without the clutter.</h1>
+      <p class="lead">A free backup and sync app for Windows. CopyCat copies only changed files, skips build folders automatically, and keeps deleted files in a trash folder.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/jrosprs7/copycat/releases/latest/download/CopyCat-Setup.exe">
+          <svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
+          Download for Windows</a>
+      </div>
+      <p class="fine">Free · Works offline · No account needed</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="wrap" id="features">
+
+    <section class="feature" aria-labelledby="f1">
+      <div class="text">
+        <h2 id="f1">Preview before you copy</h2>
+        <p>Run a <b>Dry Run</b> to see every file CopyCat will copy, replace, or archive before anything on your backup drive changes. Unchanged files are skipped using size and modified time.</p>
+      </div>
+      <figure class="shot no-grain">
+        <img src="images/dry-run.webp" width="1024" height="640" alt="CopyCat's Dry-Run Preview window showing 14 files to copy, 3 files to move into _CopyCatTrash, 1,877 skipped files, and a table of planned file paths and sizes.">
+      </figure>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f2">
+      <div class="text">
+        <h2 id="f2">Safe mirror and a mount guard</h2>
+        <p>In <b>Safe Mirror</b> mode, files removed from your source folder move into a dated <b>_CopyCatTrash</b> folder instead of vanishing right away. <b>Mount Guard</b> stops cleanly if your external or cloud drive is disconnected.</p>
+      </div>
+      <figure class="shot no-grain">
+        <img src="images/presets.webp" width="1024" height="640" loading="lazy" alt="CopyCat's job settings showing Destination Mount Guard enabled, Safe Mirror selected with 30-day trash retention, and smart exclusion preset checkboxes.">
+      </figure>
+    </section>
+
+    <section class="feature" aria-labelledby="f3">
+      <div class="text">
+        <h2 id="f3">Skip build folders and watch live</h2>
+        <p>Built-in presets skip <b>.git</b>, <b>node_modules</b>, <b>target</b>, cache folders, symlinks, and cloud stubs without walking inside them. Watch scanned files, pruned folders, and copies live in the <b>Activity Console</b>.</p>
+      </div>
+      <figure class="shot no-grain">
+        <img src="images/dashboard.webp" width="1024" height="640" loading="lazy" alt="CopyCat's main window with two scheduled backup jobs and the Live Activity Console at the bottom showing scanned files, pruned build folders, copied files, and archived trash count.">
+      </figure>
+    </section>
+
+  </div>
+
+  <hr class="rule">
+
+  <p class="also wrap"><b>Also:</b> hourly, daily or weekly schedules · catch-up after sleep · atomic copies · system tray · run history · light and dark themes</p>
+
+  <hr class="rule">
+
+  <section id="download" aria-labelledby="dl-title">
+    <div class="wrap">
+      <h2 id="dl-title">Get CopyCat</h2>
+      <div class="downloads">
+        <div class="dl">
+          <a class="btn primary" href="https://github.com/jrosprs7/copycat/releases/latest/download/CopyCat-Setup.exe"><svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Download for Windows</a>
+          <p class="req">Windows 10 or 11, 64-bit</p>
+          <details open>
+            <summary>Windows shows a warning?</summary>
+            <ol class="steps">
+              <li><span>Click <b>More info</b>.</span>
+                <img src="images/steps-win-1.svg" width="480" height="320" loading="lazy" alt="The blue Windows warning, Windows protected your PC, with the More info link marked."></li>
+              <li><span>Click <b>Run anyway</b>.</span>
+                <img src="images/steps-win-2.svg" width="480" height="320" loading="lazy" alt="The same warning after More info, showing CopyCat-Setup.exe, with the Run anyway button marked."></li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="images/icon.webp" alt="" width="22" height="22">
+    <span>CopyCat · free to download and use</span>
+    <a class="studio-link" href="/">More from Surbee Studio</a>
+  </div>
+</footer>
+
+<script src="/theme.js"></script>
+</body>
+</html>
