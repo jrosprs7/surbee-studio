@@ -202,6 +202,7 @@ footer .studio-link:hover { color: var(--ink); }
   .arrow svg { width: 36px; height: 36px; transform: rotate(90deg); }
 }
 </style>
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 
@@ -227,7 +228,7 @@ footer .studio-link:hover { color: var(--ink); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
           Download for Mac</a>
       </div>
-      <p class="fine">Free · Updates itself</p>
+      <p class="fine">Free · Updates itself<span id="dl-count" data-min="100" hidden> · Downloaded <span id="dl-count-n"></span> times</span></p>
     </div>
   </div>
 
@@ -352,6 +353,44 @@ footer .studio-link:hover { color: var(--ink); }
   </div>
 </footer>
 
+<script>
+  // Download count next to the buttons: the website files (Nerdy-PDF-Setup.exe and Nerdy-PDF-Mac.dmg) added up over
+  // all releases, from the GitHub API in the visitor's browser. Auto-updates use other files, so they are not counted.
+  // Kept for an hour in localStorage. Hidden if the request fails or the number is below data-min on #dl-count.
+  (function () {
+    var box = document.getElementById("dl-count");
+    if (!box || !window.fetch) return;
+    var KEY = "nerdy-dl-count", HOUR = 3600000, FILES = { "Nerdy-PDF-Setup.exe": 1, "Nerdy-PDF-Mac.dmg": 1 };
+    var min = parseInt(box.getAttribute("data-min"), 10) || 0;
+    function show(n) {
+      if (!(n > 0) || n < min) return;
+      document.getElementById("dl-count-n").textContent = n.toLocaleString("en-US");
+      box.hidden = false;
+    }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (cached && Date.now() - cached.t < HOUR) { show(cached.n); return; }
+    var total = 0, pages = 0;
+    function page(url) {
+      return fetch(url, { headers: { Accept: "application/vnd.github+json" } }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        var next = /<([^>]+)>;\s*rel="next"/.exec(r.headers.get("Link") || "");
+        return r.json().then(function (list) {
+          list.forEach(function (rel) {
+            (rel.assets || []).forEach(function (a) { if (FILES[a.name]) total += a.download_count || 0; });
+          });
+          if (next && ++pages < 10) return page(next[1]);
+        });
+      });
+    }
+    page("https://api.github.com/repos/jrosprs7/nerdy-pdf/releases?per_page=100").then(function () {
+      try { localStorage.setItem(KEY, JSON.stringify({ n: total, t: Date.now() })); } catch (e) {}
+      show(total);
+    }).catch(function () {
+      if (cached && Date.now() - cached.t < 24 * HOUR) show(cached.n);
+    });
+  })();
+</script>
 <script>
   // Bible verses: draw the dotted line from the reference on the page to the enlarged card (right, or below on phones).
   (function () {
