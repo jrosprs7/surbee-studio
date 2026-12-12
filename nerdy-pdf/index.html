@@ -169,6 +169,8 @@ h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5
 .dl ol { margin: 6px 0 0; padding-left: 20px; }
 .dl li { margin: 2px 0; }
 .dl b { color: var(--ink); }
+/* Where the page stops after a download click: below the sticky top bar (53px), with a little space */
+#dl-title, .dl { scroll-margin-top: 75px; }
 /* First-time steps: each step's sentence with its picture under it (marks in neon green) */
 .dl { align-self: start; }
 .dl .steps li { margin: 0 0 14px; }
@@ -389,6 +391,33 @@ footer .studio-link:hover { color: var(--ink); }
       show(total);
     }).catch(function () {
       if (cached && Date.now() - cached.t < 24 * HOUR) show(cached.n);
+    });
+  })();
+</script>
+<script>
+  // Download click: the link downloads as usual, and the page also goes down to the steps for that system.
+  // Cards side by side: to the "Get Nerdy PDF" heading (its own buttons are in view already, so they don't move the page).
+  // Cards stacked (phone): to the clicked system's card. Smooth or not comes from scroll-behavior on html (reduced motion).
+  // Safari cancels pictures that are still loading when a download starts: the rest of the pictures load right after the
+  // page, and any that are cancelled after a click are loaded again.
+  (function () {
+    var cards = document.querySelectorAll("#download .dl"), pics = document.querySelectorAll("main img");
+    function reload() { pics.forEach(function (img) { if (img.complete && !img.naturalWidth) img.src = img.src; }); }
+    addEventListener("load", function () { pics.forEach(function (img) { img.loading = "eager"; }); });
+    document.querySelectorAll("a.btn[href*='/releases/latest/download/']").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        var card = Array.prototype.find.call(cards, function (c) { return c.querySelector("a.btn").href === btn.href; });
+        if (!card) return;
+        card.querySelector("details").open = true;
+        var stacked = cards[1].offsetTop > cards[0].offsetTop;
+        // After the click is done, so the download starts first.
+        setTimeout(function () {
+          reload();
+          [300, 800, 1500, 3000, 6000].forEach(function (ms) { setTimeout(reload, ms); });
+          if (stacked || !card.contains(btn)) (stacked ? card : document.getElementById("dl-title")).scrollIntoView({ block: "start" });
+        }, 0);
+      });
     });
   })();
 </script>
