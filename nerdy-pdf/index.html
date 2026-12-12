@@ -124,13 +124,16 @@ h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5
 .center-text h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
 .center-text p { margin: 0; color: var(--muted); font-size: 18px; }
 .center-text b { color: var(--ink); font-weight: 600; }
+.center-text .more { margin-top: 12px; }
+.center-text .more a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 .verse-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: center; position: relative; }
 .imgbox { position: relative; }
-.mark-ref { position: absolute; left: 40.6%; top: 30.6%; width: 11.6%; height: 4.6%; border: 2.5px solid #c0392b; border-radius: 6px; pointer-events: none; }
+.mark-ref { position: absolute; left: 46.04%; top: 33.73%; width: 12.07%; height: 3.68%; border: 2.5px solid #c0392b; border-radius: 6px; pointer-events: none; }
 .popup-zoom { margin: 0; border-radius: 12px; overflow: hidden; border: 1.5px solid #d9b866; box-shadow: var(--shadow-float); background: #f6eccb; }
 .verse-link { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 9003; }
 .verse-link line { stroke: #c0392b; stroke-width: 2.5; stroke-dasharray: 6 5; }
 .verse-link circle { fill: #c0392b; }
+.pic-credit { margin: 16px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-align: center; }
 @media (max-width: 899px) {
   .verse-row { grid-template-columns: minmax(0, 1fr); gap: 44px; }
 }
@@ -268,15 +271,17 @@ footer .studio-link:hover { color: var(--ink); }
     <section class="verses" aria-labelledby="f2">
       <div class="center-text">
         <h2 id="f2">Bible verses as you read</h2>
-        <p>Point at a reference like <b>2 Kgs 11:14&ndash;20; 23:30</b> and the verses are there, even short ones like 22:35. KJV, WEB and BSB work offline.</p>
+        <p>Point at a reference like <b>Deut 6:4&ndash;5; 10:12&ndash;13</b> and the verses are there, even short ones like 3:12&ndash;14. KJV, WEB and BSB work offline.</p>
+        <p class="more"><a href="bible/">New: the Greek or Hebrew beside the English</a></p>
       </div>
       <div class="verse-row" id="verse-row">
         <figure class="shot no-grain">
-          <div class="imgbox"><img src="images/verse.webp" width="2400" height="1520" loading="lazy" alt="A page of a scholarly book on John and Jesus (John, Jesus, and History, vol. 2, page 145) in Nerdy PDF. The reference 2 Kgs 11:14&ndash;20; 23:30 is open in a small card with the verses from the King James Version."><span class="mark-ref" id="verse-ref"></span></div>
+          <div class="imgbox"><img src="images/verse-page.webp" width="2400" height="1520" loading="lazy" alt="A page of a journal article on Leviticus 18:5 and Galatians 3:12 in Nerdy PDF. The reference Deut 6:4&ndash;5; 10:12&ndash;13 is open in a small card with the verses from the King James Version."><span class="mark-ref" id="verse-ref"></span></div>
         </figure>
-        <figure class="popup-zoom no-grain" id="verse-zoom"><img src="images/verse-popup.webp" width="636" height="636" loading="lazy" alt="The card enlarged: 2 Kings 11:14 to 17 in the King James Version, with the translation menu and buttons in its header."></figure>
+        <figure class="popup-zoom no-grain" id="verse-zoom"><img src="images/verse-card.webp" width="900" height="662" loading="lazy" alt="The card enlarged: Deuteronomy 6:4 to 5 and 10:12 to 13 in the King James Version. Its header has the translation menu and the buttons, with the one for the Greek and Hebrew."></figure>
         <svg class="verse-link" aria-hidden="true"><line id="verse-line"/><circle id="verse-dot" r="4"/></svg>
       </div>
+      <p class="pic-credit">Page: Jason S. DeRouchie, “The Use of Leviticus 18:5 in Galatians 3:12,” <i>Themelios</i> 45.2 (2020):&nbsp;241. © The Gospel Coalition</p>
     </section>
 
     <section class="feature" aria-labelledby="f3">
@@ -351,7 +356,7 @@ footer .studio-link:hover { color: var(--ink); }
   <div class="wrap">
     <img src="images/icon.webp" alt="" width="22" height="22">
     <span>Nerdy PDF · free to download and use</span>
-    <span>The Bible texts are in the public domain.</span>
+    <span>The Bible texts are in the public domain, except the SBL Greek New Testament (<a href="bible/#credits">credit and license</a>).</span>
     <a class="studio-link" href="/">More from Surbee Studio</a>
   </div>
 </footer>
