@@ -30,7 +30,6 @@
     document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
-<script>document.documentElement.className = "js";</script>
 <style>
 /* Look: the Surbee design system (https://claude.ai/artifact/XDShr4LDwu791WddfUBQBL), themes Pure Ink (`ink`) and
    Pure Ink (dark) (`ink-dark`), the same themes as the app. Colors, radii, shadows and the paper grain are its tokens;
@@ -149,63 +148,6 @@ picture { display: block; }
 :root[data-theme="ink-dark"] .on-dark { display: block; }
 
 .credit { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 10px 2px 0; }
-.aa { display: inline-flex; gap: 1px; align-items: center; position: relative; top: -2px; vertical-align: middle; padding: 0 6px; height: 26px; border-radius: 5px; font: 17px/1 "Times New Roman", Times, serif; color: #2a2418; background: #f6eab8; border: 1px solid #e9d996; }
-:root[data-theme="ink-dark"] .aa { color: #f1e9d2; background: #463c22; border-color: #5c4f28; }
-
-/* Live example: a page of our own text */
-.demo { position: relative; max-width: 720px; margin: 0 auto; }
-.paper { background: #fff; color: #1c1c1c; border: 1px solid var(--line); border-radius: var(--radius-win); box-shadow: var(--shadow-float); padding: 44px 56px 48px; font: 19px/1.75 Georgia, "Times New Roman", serif; }
-.paper > p { margin: 0; }
-.paper > p + p { text-indent: 1.4em; }
-:root[data-theme="ink-dark"] .paper { background: #232323; color: #d6d6d4; }
-.ref { --r: #2f5d8a; --t: rgb(47 93 138 / .1); --h: rgb(47 93 138 / .2); color: inherit; text-decoration: none; background: var(--t); border-bottom: 2px dotted var(--r); border-radius: 2px; padding: 1px 2px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-:root[data-theme="ink-dark"] .ref { --r: #8fc1f2; --t: rgb(143 193 242 / .12); --h: rgb(143 193 242 / .24); }
-.ref:hover, .ref[aria-expanded="true"] { background: var(--h); }
-.ref:focus-visible { outline-color: var(--r); }
-
-/* The card, in the app's own colors (its text a little larger, for a web page) */
-.vp { --c: #fff7d6; --l: #e9d996; --e: #c9a53a; --a: #8a6410; --b: #f6eab8; color: #2a2418; background: var(--c); border: 1px solid var(--e); border-radius: 8px; text-align: left; text-indent: 0; min-width: 0; white-space: normal; }
-:root[data-theme="ink-dark"] .vp { --c: #322b18; --l: #5c4f28; --e: #b8953a; --a: #e2c062; --b: #463c22; color: #f1e9d2; }
-.vp-head { display: flex; align-items: center; gap: 2px; min-height: 34px; padding: 3px 5px 3px 12px; border-bottom: 1px solid var(--l); font: 14px/1.3 var(--ui); }
-.vp-head strong { flex: 1; font-weight: 400; }
-.vp-src { font-size: 12px; opacity: .8; padding-right: 8px; }
-.vp button, .vp select { font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 5px; height: 28px; margin: 0; padding: 0 4px; cursor: pointer; }
-.vp select { font-size: 12px; -webkit-appearance: none; appearance: none; padding: 0 22px 0 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2418' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 5px center / 12px no-repeat; } /* our own arrow: Safari draws a gray box otherwise */
-:root[data-theme="ink-dark"] .vp select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1e9d2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-.vp select option { color: #2a2418; background: #fff7d6; }
-:root[data-theme="ink-dark"] .vp select option { color: #f1e9d2; background: #322b18; }
-.vp button { display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: 30px; }
-.vp button:hover, .vp select:hover { background-color: var(--b); }
-.vp button[aria-pressed="true"] { background: var(--b); border-color: var(--l); }
-.vp button.sw { font: 17px/1 "Times New Roman", Times, serif; min-width: 34px; }
-.vp svg { width: 15px; height: 15px; }
-.vp :focus-visible { outline-color: var(--e); outline-offset: 0; }
-.vp-body { container-type: inline-size; font: 16px/1.4 Georgia, "Times New Roman", serif; }
-.vp-cols { position: relative; padding: 8px 0 10px; }
-.vp-cols p { margin: 0; padding: 0 12px; min-width: 0; text-indent: 0; overflow-wrap: break-word; }
-.vp sup { font: 600 11px/0 "Segoe UI", system-ui, sans-serif; color: var(--a); margin-right: 3px; unicode-bidi: isolate; }
-.vp .orig { font-family: "Nerdy Greek Sample", Georgia, "Times New Roman", serif; font-size: 18px; }
-.vp .orig[dir="rtl"] { font-family: "Times New Roman", Times, serif; font-size: 24px; line-height: 1.5; text-align: right; }
-.vp .orig[dir="rtl"] sup { margin: 0 0 0 3px; }
-.vp:not(.two) .orig { display: none; }
-.vp.two .vp-cols { display: grid; grid-template-columns: 1fr 1fr; }
-.vp.two .vp-cols::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid var(--l); }
-@container (max-width: 420px) {
-  .vp.two .vp-cols { grid-template-columns: 1fr; gap: 6px; }
-  .vp.two .vp-cols::before { display: none; }
-}
-/* Open over the page */
-.vp.pop { position: absolute; z-index: 10; width: min(340px, 100%); box-shadow: 0 10px 30px rgba(0,0,0,.22); }
-.vp.pop.two { width: min(540px, 100%); }
-@media (pointer: coarse) {
-  .vp button, .vp select { height: 40px; min-width: 42px; }
-  .vp select { font-size: 16px; } /* any smaller, and an iPhone zooms the page when the menu opens */
-}
-/* Without JavaScript the references lead to these cards, under the text */
-.cards { display: grid; gap: 14px; margin-top: 20px; }
-.cards .vp { scroll-margin-top: 75px; }
-.cards .vp:target { box-shadow: 0 0 0 3px var(--e); }
-.js .cards, :root:not(.js) .js-hint { display: none; }
 
 /* The texts */
 .texts { max-width: 720px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 6px 22px; }
@@ -216,13 +158,8 @@ picture { display: block; }
 
 footer .credits { flex-basis: 100%; line-height: 1.5; margin: 2px 0 0; overflow-wrap: break-word; }
 /* ---- Pictures, the Hebrew's three settings, the folded list of texts ---- */
-@font-face { font-family: "Nerdy Greek Sample"; font-display: swap; src: url("fonts/nerdy-greek-sample.woff") format("woff"); }
 h1 { max-width: 18ch; text-wrap: balance; }
 figure { margin: 0; }
-.demo { z-index: 9010; } /* its card lies over the pictures, which are above the grain */
-.vp.extra { --c: #f2edfa; --l: #d6cbee; --e: #8a72c4; --a: #59409a; --b: #e0d5f4; color: #241e31; }
-:root[data-theme="ink-dark"] .vp.extra { --c: #272036; --l: #44385f; --e: #9d87d6; --a: #c9b9f1; --b: #40335f; color: #eae4f6; }
-.vp [hidden], .vp-src:empty { display: none; }
 .cardpic img { width: 100%; filter: drop-shadow(0 8px 20px rgba(0,0,0,.16)); }
 .page-pic { margin: 0; min-width: 0; }
 .page-pic picture, .flat { border: 1px solid var(--line); border-radius: var(--radius-pop); overflow: hidden; background: #fff; box-shadow: var(--shadow-float); }
@@ -243,28 +180,23 @@ figure { margin: 0; }
 #bible, #credits, #texts { scroll-margin-top: 60px; }
 @media (max-width: 600px) {
   .also.wrap, .fold-sec.wrap { padding-inline: 16px; }
-  .paper { padding: 26px 20px 30px; font-size: 18px; }
   .he3 { grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 330px; }
   .he3 figure { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; }
   .he3 figcaption { text-align: left; margin: 0; font-size: 14px; }
   .page-pic picture, .flat { margin-inline: -16px; border-inline: 0; border-radius: 0; }
 }
 
-/* ---- The live example beside the headline, then one short row for each feature ---- */
+/* ---- A picture beside the headline, then one short row for each feature ---- */
 .first { padding: 46px 0 64px; }
-.first .wrap { display: grid; gap: 26px 56px; grid-template-areas: "say" "demo" "get"; grid-template-columns: minmax(0, 1fr); }
+.first .wrap { display: grid; gap: 26px 56px; grid-template-areas: "say" "shot" "get"; grid-template-columns: minmax(0, 1fr); }
 .first .say { grid-area: say; }
 .first .get1 { grid-area: get; }
-.first .try { grid-area: demo; }
+.first .shot { grid-area: shot; }
 .first h1 { margin: 0 0 14px; max-width: none; text-wrap: wrap; font-size: clamp(34px, 3.9vw, 46px); }
 .first .lead { margin: 0; font-size: 19px; }
 .first .cta { justify-content: flex-start; }
-.first .demo { max-width: none; }
-.first .paper { padding: 34px 40px 40px; font-size: 18.5px; min-height: 500px; }
-.hint { margin: 0 0 12px; font-size: 16px; color: var(--muted); }
-.hint p { margin: 0; }
 @media (min-width: 960px) {
-  .first .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); grid-template-areas: "say demo" "get demo"; grid-template-rows: auto 1fr; }
+  .first .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); grid-template-areas: "say shot" "get shot"; grid-template-rows: auto 1fr; }
   .first .say { padding-top: 46px; }
 }
 .row { display: grid; gap: 20px 52px; padding: 46px 0; border-top: 1px solid var(--line); align-items: center; }
@@ -284,7 +216,6 @@ figure { margin: 0; }
 .fold-sec { padding: 0 0 46px; }
 @media (max-width: 600px) {
   .first { padding: 30px 0 38px; }
-  .first .paper { padding: 22px 18px 26px; font-size: 18px; min-height: 0; }
   .row { padding: 34px 0; }
   .two-cards { grid-template-columns: minmax(0, 1fr); }
 }
@@ -317,22 +248,7 @@ figure { margin: 0; }
       </div>
       <p class="fine">Free · Updates itself<span id="dl-count" data-min="100" hidden> · Downloaded <span id="dl-count-n"></span> times</span></p>
       </div>
-      <div class="try">
-        <div class="hint"><p class="js-hint">Point at a marked reference, or tap it. Then press <span class="aa" role="img" aria-label="the Greek and Hebrew button"><span>α</span><span>א</span></span> to see the original.</p>
-<noscript><p>In the app, pointing at a reference opens its verse. Here each one leads to its card below.</p></noscript></div>
-        <div class="demo" id="demo" data-open="john-3-16" data-open-phone="genesis-1-1"><div class="paper">
-  <p>The Bible opens with the making of the heaven and the earth (<a class="ref" href="#genesis-1-1">Genesis 1:1</a>). Malachi, the last of the Prophets, sees a day that burns like an oven (<a class="ref" href="#malachi-4-1">Malachi 4:1</a>).</p>
-  <p>Among the books between the Testaments, Sirach lets Wisdom tell where she came from (<a class="ref" href="#sirach-24-3">Sirach 24:3</a>), and Enoch sees the Lord come with his holy ones (<a class="ref" href="#1-enoch-1-9">1 Enoch 1:9</a>).</p>
-  <p>John says in one sentence why the Son was given (<a class="ref" href="#john-3-16">John 3:16</a>).</p>
-</div>
-<div class="cards" id="cards">
-<article class="vp two" id="genesis-1-1" data-ref="Genesis 1:1"><div class="vp-head"><strong>Genesis 1:1</strong><span class="vp-src">KJV · Hebrew</span></div><div class="vp-body"><div class="vp-cols"><p class="en"><sup>1</sup><span>In the beginning God created the heaven and the earth.</span></p><p class="orig" lang=he dir=rtl><sup dir="ltr">1</sup><span>בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃</span></p></div></div></article>
-<article class="vp two" id="malachi-4-1" data-ref="Malachi 4:1"><div class="vp-head"><strong>Malachi 4:1</strong><span class="vp-src">KJV · Hebrew</span></div><div class="vp-body"><div class="vp-cols"><p class="en"><sup>1</sup><span>For, behold, the day cometh, that shall burn as an oven; and all the proud, yea, and all that do wickedly, shall be stubble: and the day that cometh shall burn them up, saith the LORD of hosts, that it shall leave them neither root nor branch.</span></p><p class="orig" lang=he dir=rtl><sup dir="ltr">3:19</sup><span>כִּי־הִנֵּה הַיּוֹם בָּא בֹּעֵר כַּתַּנּוּר וְהָיוּ כָל־זֵדִים וְכָל־עֹשֵׂה רִשְׁעָה קַשׁ וְלִהַט אֹתָם הַיּוֹם הַבָּא אָמַר יְהוָה צְבָאוֹת אֲשֶׁר לֹא־יַעֲזֹב לָהֶם שֹׁרֶשׁ וְעָנָף׃</span></p></div></div></article>
-<article class="vp two" id="john-3-16" data-ref="John 3:16"><div class="vp-head"><strong>John 3:16</strong><span class="vp-src">KJV · Greek</span></div><div class="vp-body"><div class="vp-cols"><p class="en"><sup>16</sup><span>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</span></p><p class="orig" lang=grc dir=ltr><sup dir="ltr">16</sup><span>Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν, ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν μὴ ἀπόληται ἀλλὰ ἔχῃ ζωὴν αἰώνιον.</span></p></div></div></article>
-<article class="vp extra" id="sirach-24-3" data-ref="Sirach 24:3" data-src="Brenton"><div class="vp-head"><strong>Sirach 24:3</strong><span class="vp-src">Brenton</span></div><div class="vp-body"><div class="vp-cols"><p class="en"><sup>3</sup><span>I came out of the mouth of the most High, and covered the earth as a cloud.</span></p></div></div></article>
-<article class="vp extra" id="1-enoch-1-9" data-ref="1 Enoch 1:9" data-src="Charles"><div class="vp-head"><strong>1 Enoch 1:9</strong><span class="vp-src">Charles</span></div><div class="vp-body"><div class="vp-cols"><p class="en"><sup>9</sup><span>And behold! He cometh with ten thousands of His holy ones To execute judgement upon all, And to destroy all the ungodly: And to convict all flesh Of all the works of their ungodliness which they have ungodly committed, And of all the hard things which ungodly sinners have spoken against Him.</span></p></div></div></article>
-</div></div>
-      </div>
+      <div class="shot"><figure class="page-pic no-grain"><picture class="on-light"><source media="(max-width: 600px)" srcset="images/win-original-phone-light.webp" width="900" height="780"><img src="images/piece-original-light.webp" width="1160" height="890" loading="lazy" alt="A journal page on the Gospel of John. Under the reference Genesis 1:1 a card shows the verse in English and, beside it, in Hebrew with vowels and accents."></picture><picture class="on-dark"><source media="(max-width: 600px)" srcset="images/win-original-phone-dark.webp" width="900" height="780"><img src="images/piece-original-dark.webp" width="1160" height="890" loading="lazy" alt="A journal page on the Gospel of John. Under the reference Genesis 1:1 a card shows the verse in English and, beside it, in Hebrew with vowels and accents."></picture></figure><p class="credit">Mark Makowiecki, <i>Themelios</i> 49.2 (2024):&nbsp;330</p></div>
     </div>
   </div>
   <div class="wrap">
@@ -342,7 +258,7 @@ figure { margin: 0; }
   <figure><picture class="on-light"><img src="images/hebrew-vowels-light.webp" width="520" height="160" loading="lazy" alt="The same verse with vowels only."></picture><picture class="on-dark"><img src="images/hebrew-vowels-dark.webp" width="520" height="160" loading="lazy" alt="The same verse with vowels only."></picture><figcaption>Vowels only</figcaption></figure>
   <figure><picture class="on-light"><img src="images/hebrew-letters-light.webp" width="520" height="160" loading="lazy" alt="The same verse, just the letters."></picture><picture class="on-dark"><img src="images/hebrew-letters-dark.webp" width="520" height="160" loading="lazy" alt="The same verse, just the letters."></picture><figcaption>Just the letters</figcaption></figure>
 </div></div>
-      <div><figure class="page-pic no-grain"><picture class="on-light"><source media="(max-width: 600px)" srcset="images/win-original-phone-light.webp" width="900" height="780"><img src="images/piece-original-light.webp" width="1160" height="890" loading="lazy" alt="A journal page on the Gospel of John. Under the reference Genesis 1:1 a card shows the verse in English and, beside it, in Hebrew with vowels and accents."></picture><picture class="on-dark"><source media="(max-width: 600px)" srcset="images/win-original-phone-dark.webp" width="900" height="780"><img src="images/piece-original-dark.webp" width="1160" height="890" loading="lazy" alt="A journal page on the Gospel of John. Under the reference Genesis 1:1 a card shows the verse in English and, beside it, in Hebrew with vowels and accents."></picture></figure><p class="credit">Mark Makowiecki, <i>Themelios</i> 49.2 (2024):&nbsp;330</p></div>
+      <figure class="cardpic no-grain"><picture class="on-light"><img src="images/card-greek-light.webp" width="900" height="204" loading="lazy" alt="John 1:1 in a card: the King James Version on the left, the Greek on the right."></picture><picture class="on-dark"><img src="images/card-greek-dark.webp" width="900" height="204" loading="lazy" alt="John 1:1 in a card: the King James Version on the left, the Greek on the right."></picture></figure>
     </section>
     <section class="row flip" aria-labelledby="r2">
       <div class="text"><h2 id="r2">The Apocrypha and Pseudepigrapha</h2><p>They open the same way, in a color of their own and in English. New in version 1.2.2: <b>2 Esdras</b>, <b>Psalm 151</b>, the <b>Additions to Esther</b> and more.</p></div>
@@ -425,127 +341,10 @@ figure { margin: 0; }
     <span>Nerdy PDF · free to download and use</span>
     <a class="studio-link" href="/">More from Surbee Studio</a>
     <p class="credits">The Bible texts are in the public domain, except the SBL Greek New Testament. All Greek New Testament text on this page and in the app is from the <i>SBL Greek New Testament</i>. Copyright © 2010 Society of Biblical Literature and Logos Bible Software. Licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>. Nerdy PDF leaves out its apparatus signs and numbers its verses beside the English; the words are unchanged.</p>
-    <p class="credits">Hebrew: original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">github.com/openscriptures/morphhb</a>. Greek letters in the example: a small part of an SIL font, renamed, under the <a href="fonts/OFL-GentiumPlus.txt">SIL Open Font License</a>.</p>
+    <p class="credits">Hebrew: original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">github.com/openscriptures/morphhb</a>.</p>
     <p class="credits">Journal pages in the pictures: Mark Makowiecki, “Irenaeus and the Adam-Christ Typology in the Gospel of John,” <i>Themelios</i> 49.2 (2024):&nbsp;330; Jonathan Ginn, “The Tree of Life in the Book of Proverbs,” <i>Themelios</i> 50.1 (2025):&nbsp;49. <i>Themelios</i> is copyright The Gospel Coalition; you can read it at <a href="https://www.thegospelcoalition.org/themelios/">thegospelcoalition.org/themelios</a>. The pages are shown in part, with Nerdy PDF’s own page colors and cards over them. The journal, its authors and The Gospel Coalition have no part in Nerdy PDF. The scan is C. F. Keil, <i>The Books of the Kings</i> (Edinburgh, 1872); the e-book is John Bunyan, <i>The Pilgrim’s Progress</i>.</p>
   </div>
 </footer>
-<script>
-  // Live example. The King James verses and the originals are in the page (the cards above); here are the other two.
-  (function () {
-    var OTHER = {"genesis-1-1": {"WEB": "In the beginning, God created the heavens and the earth.", "BSB": "In the beginning God created the heavens and the earth."}, "malachi-4-1": {"WEB": "“For behold, the day comes, burning like a furnace, when all the proud and all who work wickedness will be stubble. The day that comes will burn them up,” says the LORD of Armies, “so that it will leave them neither root nor branch.", "BSB": "“For behold, the day is coming, burning like a furnace, when all the arrogant and every evildoer will be stubble; the day is coming when I will set them ablaze,” says the LORD of Hosts. “Not a root or branch will be left to them.”"}, "john-3-16": {"WEB": "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.", "BSB": "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life."}};
-    // The Hebrew in the page has its vowels but not its accents, so it is right in any font. Some fonts draw the meteg (a
-    // small stroke that comes with the accents) over the vowel, which then looks like another vowel. Times New Roman on
-    // Windows and on the Mac draws it beside the vowel (checked in Nerdy PDF 1.2.2), so there the accents are added.
-    // Phones and tablets have other fonts. An iPad says it is a Mac, but a Mac has no touch screen.
-    var ACCENTS = {"genesis-1-1": "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃", "malachi-4-1": "כִּֽי־הִנֵּ֤ה הַיּוֹם֙ בָּ֔א בֹּעֵ֖ר כַּתַּנּ֑וּר וְהָי֨וּ כָל־זֵדִ֜ים וְכָל־עֹשֵׂ֤ה רִשְׁעָה֙ קַ֔שׁ וְלִהַ֨ט אֹתָ֜ם הַיּ֣וֹם הַבָּ֗א אָמַר֙ יְהוָ֣ה צְבָא֔וֹת אֲשֶׁ֛ר לֹא־יַעֲזֹ֥ב לָהֶ֖ם שֹׁ֥רֶשׁ וְעָנָֽף׃"};
-    var GOOD_HEBREW = /Windows NT|Macintosh/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    var NAMES = { KJV: "King James Version", WEB: "World English Bible", BSB: "Berean Standard Bible" };
-    var demo = document.getElementById("demo"), refs = demo.querySelectorAll(".ref");
-    var translation = "KJV", original = false, open = null, pinned = false, timer = 0;
-
-    var pop = document.createElement("span");
-    pop.className = "vp pop";
-    pop.id = "verse-card";
-    pop.setAttribute("role", "dialog");
-    pop.innerHTML = '<div class="vp-head"><strong></strong><select aria-label="Translation">' +
-      Object.keys(NAMES).map(function (k) { return '<option value="' + k + '" title="' + NAMES[k] + '">' + k + "</option>"; }).join("") +
-      '</select><span class="vp-src"></span><button type="button" class="sw"><span aria-hidden="true">α</span><span aria-hidden="true">א</span></button>' +
-      '<button type="button" class="x" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="vp-body"></div>';
-    var title = pop.querySelector("strong"), select = pop.querySelector("select"), sw = pop.querySelector(".sw"), body = pop.querySelector(".vp-body");
-
-    function fill() {
-      var card = document.getElementById(open.hash.slice(1));
-      title.textContent = card.dataset.ref;
-      pop.setAttribute("aria-label", card.dataset.ref);
-      body.innerHTML = card.querySelector(".vp-body").innerHTML;
-      if (translation !== "KJV" && OTHER[card.id]) body.querySelector(".en span").textContent = OTHER[card.id][translation];
-      var extra = card.classList.contains("extra");
-      pop.classList.toggle("extra", extra);
-      pop.querySelector(".vp-src").textContent = card.dataset.src || "";
-      select.hidden = sw.hidden = !extra ? false : true;
-      pop.classList.toggle("two", original && !extra);
-      sw.setAttribute("aria-pressed", original);
-      sw.title = (original ? "Hide" : "Show") + " Greek or Hebrew";
-      sw.setAttribute("aria-label", sw.title);
-      var o = body.querySelector(".orig");
-      if (!o) { place(); return; }
-      if (o.dir === "rtl") { if (GOOD_HEBREW) o.querySelector("span").textContent = ACCENTS[card.id]; }
-      // The Greek font is on its way before the button is pressed.
-      else if (document.fonts) document.fonts.load('18px "Nerdy Greek Sample"', o.textContent).then(place, place);
-      place();
-    }
-    // Under the reference, or above it when there is only room there, and never wider than the example.
-    function place() {
-      if (!open) return;
-      var box = demo.getBoundingClientRect(), r = open.getClientRects(), first = r[0], last = r[r.length - 1], h = pop.offsetHeight;
-      pop.style.left = Math.max(0, Math.min(last.left - box.left, box.width - pop.offsetWidth)) + "px";
-      var above = last.bottom + 8 + h > innerHeight - 8 && first.top - 8 - h > 61;
-      pop.style.top = (above ? first.top - 8 - h : last.bottom + 8) - box.top + "px";
-    }
-    function keepInView() {
-      var over = pop.getBoundingClientRect().bottom - innerHeight + 12;
-      if (over > 0) scrollBy(0, Math.min(over, open.getBoundingClientRect().top - 70));
-    }
-    function show(ref, pin) {
-      clearTimeout(timer);
-      if (open !== ref) {
-        if (open) open.setAttribute("aria-expanded", "false");
-        open = ref;
-        ref.setAttribute("aria-expanded", "true");
-        ref.after(pop); // right after its reference, so the Tab key goes there next
-        fill();
-      }
-      pinned = !!pin;
-      if (pin) keepInView();
-    }
-    function close(back) {
-      clearTimeout(timer);
-      if (!open) return;
-      var ref = open, inside = pop.contains(document.activeElement);
-      open = null;
-      pinned = false;
-      ref.setAttribute("aria-expanded", "false");
-      pop.remove();
-      if (back && inside) ref.focus({ preventScroll: true });
-    }
-    function later(e) {
-      if (e.pointerType !== "mouse" || pinned) return;
-      clearTimeout(timer);
-      timer = setTimeout(close, 350);
-    }
-    function pin() { clearTimeout(timer); pinned = true; }
-
-    refs.forEach(function (ref) {
-      ref.setAttribute("role", "button");
-      ref.setAttribute("aria-haspopup", "dialog");
-      ref.setAttribute("aria-expanded", "false");
-      ref.addEventListener("pointerenter", function (e) {
-        if (e.pointerType !== "mouse" || pinned) return;
-        clearTimeout(timer);
-        timer = setTimeout(function () { show(ref); }, 120);
-      });
-      ref.addEventListener("pointerleave", later);
-      ref.addEventListener("click", function (e) {
-        e.preventDefault();
-        if (open === ref && pinned) close(); else show(ref, true);
-      });
-      ref.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); ref.click(); } });
-    });
-    pop.addEventListener("pointerenter", function () { clearTimeout(timer); });
-    pop.addEventListener("pointerleave", later);
-    pop.addEventListener("pointerdown", pin);
-    pop.addEventListener("focusin", pin);
-    select.addEventListener("change", function () { translation = select.value; fill(); });
-    sw.addEventListener("click", function () { original = !original; fill(); keepInView(); });
-    pop.querySelector(".x").addEventListener("click", function () { close(true); });
-    document.addEventListener("pointerdown", function (e) { if (open && !pop.contains(e.target) && !e.target.closest(".ref")) close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
-    addEventListener("resize", place);
-    // "Try it first": one verse is open from the start, until the visitor points at another.
-    var first = demo.getAttribute(innerWidth < 700 ? "data-open-phone" : "data-open");
-    if (first) show(demo.querySelector('.ref[href="#' + first + '"]'));
-  })();
-</script>
 <script>
   // Download count next to the buttons: the website files (Nerdy-PDF-Setup.exe and Nerdy-PDF-Mac.dmg) added up over
   // all releases, from the GitHub API in the visitor's browser. Auto-updates use other files, so they are not counted.
