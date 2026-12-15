@@ -213,10 +213,31 @@ figure { margin: 0; }
   .row.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
   .row.flip > .text { order: 2; }
 }
+/* The video: a still, the video in the same box, and its buttons under it */
+.video { padding: 0 0 50px; }
+.video-box { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-pop); box-shadow: 0 0 0 1px var(--line), var(--shadow-float); background: #d2d2cf; }
+.video-box > *, .video-box img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+.video-box a { z-index: 1; }
+.video-box video { object-fit: cover; cursor: pointer; }
+.video-box a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.play { position: absolute; left: 50%; top: 85%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 9px; height: 52px; padding: 0 24px 0 18px; border-radius: var(--radius-pill); background: #0e0e0e; color: #f8f8f6; font-size: 17px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+.video-box a:hover .play { background: #333331; }
+.play svg { width: 20px; height: 20px; flex: none; }
+.play span { font-weight: 400; opacity: .8; }
+.video-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.video-bar .btn { font-family: inherit; line-height: 1.2; height: 44px; padding: 0 16px; cursor: pointer; }
+.video-bar .credit { margin: 0 2px; flex: 1 1 300px; }
+.video-bar button { min-width: 98px; }
+.video [hidden] { display: none; }
 .fold-sec { padding: 0 0 46px; }
 @media (max-width: 600px) {
   .first { padding: 30px 0 38px; }
   .row { padding: 34px 0; }
+  .video { padding-bottom: 34px; }
+  .video-box { margin-inline: -16px; border-radius: 0; }
+  .video-box a:focus-visible { outline-offset: -4px; outline-color: #0e0e0e; }
+  .play { height: 44px; font-size: 15px; padding: 0 18px 0 14px; }
+  .video-bar .credit { flex-basis: 100%; }
   .two-cards { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
@@ -252,6 +273,14 @@ figure { margin: 0; }
     </div>
   </div>
   <div class="wrap">
+    <section class="video" aria-label="Video">
+      <div class="video-box no-grain"><a id="video" href="https://youtu.be/WJaz6ivPLyg" aria-label="Play the video: Introducing Nerdy PDF, 36 seconds"><img src="images/video-still-1600.webp" srcset="images/video-still-900.webp 900w, images/video-still-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 94vw, 1032px" width="1600" height="900" loading="lazy" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play <span>0:36</span></span></a></div>
+      <div class="video-bar">
+        <a class="btn primary" id="video-sound" href="https://youtu.be/WJaz6ivPLyg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Play with sound</span></a>
+        <button class="btn" id="video-pause" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg><span>Pause</span></button>
+        <p class="credit">With sound, it plays from YouTube. Its journal pages are from <i>Themelios</i> 46.3, 49.2 and 50.1: see the <a href="#credits">credits</a>.</p>
+      </div>
+    </section>
     <section class="row" aria-labelledby="r1">
       <div class="text"><h2 id="r1">Greek and Hebrew beside the English</h2><p><b>Hebrew</b> or the <b>Septuagint</b> for the Old Testament, <b>Greek</b> for the New. One click shows it, another hides it.</p><div class="he3 no-grain">
   <figure><picture class="on-light"><img src="images/hebrew-accents-light.webp" width="520" height="160" loading="lazy" alt="Genesis 1:1 in Hebrew with vowels and accents."></picture><picture class="on-dark"><img src="images/hebrew-accents-dark.webp" width="520" height="160" loading="lazy" alt="Genesis 1:1 in Hebrew with vowels and accents."></picture><figcaption>Vowels and accents</figcaption></figure>
@@ -342,7 +371,7 @@ figure { margin: 0; }
     <a class="studio-link" href="/">More from Surbee Studio</a>
     <p class="credits">The Bible texts are in the public domain, except the SBL Greek New Testament. All Greek New Testament text on this page and in the app is from the <i>SBL Greek New Testament</i>. Copyright © 2010 Society of Biblical Literature and Logos Bible Software. Licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>. Nerdy PDF leaves out its apparatus signs and numbers its verses beside the English; the words are unchanged.</p>
     <p class="credits">Hebrew: original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">github.com/openscriptures/morphhb</a>.</p>
-    <p class="credits">Journal pages in the pictures: Mark Makowiecki, “Irenaeus and the Adam-Christ Typology in the Gospel of John,” <i>Themelios</i> 49.2 (2024):&nbsp;330; Jonathan Ginn, “The Tree of Life in the Book of Proverbs,” <i>Themelios</i> 50.1 (2025):&nbsp;49. <i>Themelios</i> is copyright The Gospel Coalition; you can read it at <a href="https://www.thegospelcoalition.org/themelios/">thegospelcoalition.org/themelios</a>. The pages are shown in part, with Nerdy PDF’s own page colors and cards over them. The journal, its authors and The Gospel Coalition have no part in Nerdy PDF. The scan is C. F. Keil, <i>The Books of the Kings</i> (Edinburgh, 1872); the e-book is John Bunyan, <i>The Pilgrim’s Progress</i>.</p>
+    <p class="credits">Journal pages in the pictures and the video: Mark Makowiecki, “Irenaeus and the Adam-Christ Typology in the Gospel of John,” <i>Themelios</i> 49.2 (2024):&nbsp;330; Peter Beckman, “Ben Sira’s Canon Conscious Interpretive Strategies: His Narrative History and Realization of the Jewish Scriptures,” <i>Themelios</i> 46.3 (2021):&nbsp;566; Jonathan Ginn, “The Tree of Life in the Book of Proverbs,” <i>Themelios</i> 50.1 (2025):&nbsp;49. <i>Themelios</i> is copyright The Gospel Coalition; you can read it at <a href="https://www.thegospelcoalition.org/themelios/">thegospelcoalition.org/themelios</a>. The pages are shown in part, with Nerdy PDF’s own page colors and cards over them. The journal, its authors and The Gospel Coalition have no part in Nerdy PDF. The scan is C. F. Keil, <i>The Books of the Kings</i> (Edinburgh, 1872); the e-book is John Bunyan, <i>The Pilgrim’s Progress</i>.</p>
   </div>
 </footer>
 <script>
@@ -410,6 +439,116 @@ figure { margin: 0; }
         }, 0);
       });
     });
+  })();
+</script>
+<script>
+  // The video plays once by itself, without sound, when half of it is in view: our own silent copy, loaded only then. "Play
+  // with sound" puts YouTube's player in its place; nothing comes from YouTube before that click.
+  // It waits while it is out of view, and ends on the still. The still also stays when the visitor asks for less motion or
+  // less data, or when the browser doesn't let the video start. Without this script, or with Ctrl or the middle button, the
+  // links open YouTube; so does sound from a file on disk, because YouTube's player wants to know the asking site ("error 153").
+  (function () {
+    var box = document.querySelector(".video-box"), still = document.getElementById("video"), sound = document.getElementById("video-sound"), pause = document.getElementById("video-pause");
+    var WEB = /^http/.test(location.protocol), YT = "https://www.youtube-nocookie.com", ICON = { Pause: "M6 4.5h4v15H6zM14 4.5h4v15h-4z", Play: "M7 4.5v15l12.5-7.5z" };
+    var asks = function (q) { return matchMedia(q).matches; };
+    var itself = !(asks("(prefers-reduced-motion: reduce)") || asks("(prefers-reduced-data: reduce)") || (navigator.connection && navigator.connection.saveData));
+    var player = null, playing = false, waits = false, loud = false, seen = 0, timer = 0;
+
+    // what is seen: the still or the moving picture, and the words on the buttons
+    function moving(on) {
+      still.hidden = on;
+      if (!on && pause === document.activeElement) still.focus({ preventScroll: true });
+      pause.hidden = !on;
+    }
+    function now(is) {
+      playing = is;
+      var word = is ? "Pause" : "Play";
+      pause.querySelector("span").textContent = word;
+      pause.querySelector("path").setAttribute("d", ICON[word]);
+    }
+    function words(isLoud) { loud = isLoud; sound.querySelector("svg").style.display = isLoud ? "none" : ""; sound.querySelector("span").textContent = isLoud ? "Open on YouTube" : "Play with sound"; }
+    function plain(e) { return !(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey); }
+
+    function started() { clearTimeout(timer); now(true); moving(true); if (seen < 0.25) away(); }
+    function away() { hold(); waits = true; }
+
+    // YouTube's player, and what it says about itself
+    function tell(order, args) { if (player) player.contentWindow.postMessage(JSON.stringify({ event: "command", func: order, args: args || [] }), YT); }
+    function youtube() {
+      player = document.createElement("iframe");
+      player.title = "Video: Introducing Nerdy PDF";
+      player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.src = YT + "/embed/WJaz6ivPLyg?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+      player.onload = function () { if (player) player.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', YT); };
+      box.appendChild(player);
+      // The still lies over it until it plays. Not playing yet: with sound the browser may want a click on the player itself.
+      clearTimeout(timer);
+      timer = setTimeout(function () { moving(true); }, 3000);
+    }
+    function end() {
+      clearTimeout(timer);
+      if (player) {
+        if (player === document.activeElement) { still.hidden = false; still.focus({ preventScroll: true }); }
+        player.remove();
+        player = null;
+      }
+      waits = false;
+      now(false);
+      words(false);
+      moving(false);
+    }
+    addEventListener("message", function (e) {
+      if (!player || e.source !== player.contentWindow || e.origin !== YT) return;
+      var said = null;
+      try { said = JSON.parse(e.data); } catch (x) { return; }
+      var state = said && said.info && said.info.playerState;
+      if (state === 1) started();
+      else if (state === 2) now(false);
+      else if (state === 0) end();
+    });
+
+    // our own silent copy
+    var video = null;
+    function play(asked) {
+      if (asked) seen = 1;
+      if (!video) {
+        video = document.createElement("video");
+        video.muted = video.defaultMuted = video.playsInline = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("aria-label", "Introducing Nerdy PDF, without sound");
+        video.src = "video/nerdy-pdf-video.mp4";
+        video.addEventListener("playing", started);
+        video.addEventListener("pause", function () { now(false); });
+        video.addEventListener("ended", function () { if (video) end(); });
+        video.addEventListener("click", toggle);
+        box.appendChild(video);
+      }
+      var p = video.play();
+      if (p) p.catch(function () { if (asked && video && video.error) location.href = still.href; }); // refused: the still is still there
+    }
+    function toggle() { waits = false; if (player) tell(playing ? "pauseVideo" : "playVideo"); else if (playing) video.pause(); else play(); }
+    function hold() { if (player) tell("pauseVideo"); else video.pause(); }
+    function withSound() {
+      if (video) { var old = video; video = null; old.pause(); old.remove(); old.removeAttribute("src"); old.load(); }
+      still.hidden = false;
+      youtube();
+      words(true);
+      player.focus({ preventScroll: true });
+    }
+
+    still.addEventListener("click", function (e) { if (plain(e)) { e.preventDefault(); itself = false; if (!player) play(true); } });
+    sound.addEventListener("click", function (e) { if (plain(e) && WEB && !loud) { e.preventDefault(); itself = false; withSound(); } });
+    pause.addEventListener("click", toggle);
+    if (!window.IntersectionObserver) return;
+    new IntersectionObserver(function (list) {
+      seen = list[list.length - 1].intersectionRatio;
+      if (seen >= 0.5) {
+        if (itself) { itself = false; play(); }
+        else if (waits) toggle();
+      } else if (seen < 0.25 && playing) away();
+    }, { threshold: [0, 0.25, 0.5], rootMargin: "-53px 0px 0px" }).observe(box); // 53 px: the bar at the top
   })();
 </script>
 <script>
