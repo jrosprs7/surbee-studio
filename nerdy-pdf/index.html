@@ -113,6 +113,9 @@ h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5
 .downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 760px; margin: 0 auto; }
 .dl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .dl .req { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+.dl .portable { margin: 0; color: var(--muted); font-size: 14px; text-align: center; text-wrap: balance; }
+.dl .portable a { position: relative; white-space: nowrap; color: var(--ink); }
+.dl .portable a::after { content: ""; position: absolute; inset: -12px -8px; } /* easy to tap, without looking bigger */
 .dl details { font-size: 14px; color: var(--muted); }
 .dl summary { cursor: pointer; color: var(--muted); }
 .dl summary:hover { color: var(--ink); }
@@ -334,6 +337,7 @@ figure { margin: 0; }
         <div class="dl">
           <a class="btn primary" href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Setup.exe"><svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Download for Windows</a>
           <p class="req">Windows 10 or 11</p>
+          <p class="portable">Can’t install programs? <a href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Portable.zip">Get the portable version</a> (32&nbsp;MB&nbsp;zip). Extract it, then open “Nerdy&nbsp;PDF&nbsp;Portable”.</p>
           <details open>
             <summary>Windows shows a warning?</summary>
             <ol class="steps">
@@ -375,13 +379,14 @@ figure { margin: 0; }
   </div>
 </footer>
 <script>
-  // Download count next to the buttons: the website files (Nerdy-PDF-Setup.exe and Nerdy-PDF-Mac.dmg) added up over
-  // all releases, from the GitHub API in the visitor's browser. Auto-updates use other files, so they are not counted.
+  // Download count next to the buttons: the website files (Nerdy-PDF-Setup.exe, Nerdy-PDF-Mac.dmg and
+  // Nerdy-PDF-Portable.zip) added up over all releases, from the GitHub API in the visitor's browser. Auto-updates use
+  // other files, so they are not counted.
   // Kept for an hour in localStorage. Hidden if the request fails or the number is below data-min on #dl-count.
   (function () {
     var box = document.getElementById("dl-count");
     if (!box || !window.fetch) return;
-    var KEY = "nerdy-dl-count", HOUR = 3600000, FILES = { "Nerdy-PDF-Setup.exe": 1, "Nerdy-PDF-Mac.dmg": 1 };
+    var KEY = "nerdy-dl-count", HOUR = 3600000, FILES = { "Nerdy-PDF-Setup.exe": 1, "Nerdy-PDF-Mac.dmg": 1, "Nerdy-PDF-Portable.zip": 1 };
     var min = parseInt(box.getAttribute("data-min"), 10) || 0;
     function show(n) {
       if (!(n > 0) || n < min) return;
