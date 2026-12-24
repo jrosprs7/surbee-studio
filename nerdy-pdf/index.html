@@ -113,7 +113,7 @@ h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5
 .downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 760px; margin: 0 auto; }
 .dl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .dl .req { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
-.dl .portable { margin: 0; color: var(--muted); font-size: 14px; text-align: center; text-wrap: balance; }
+.dl .portable, .dl .first-time { margin: 0; color: var(--muted); font-size: 14px; text-align: center; text-wrap: balance; }
 .dl .portable a { position: relative; white-space: nowrap; color: var(--ink); }
 .dl .portable a::after { content: ""; position: absolute; inset: -12px -8px; } /* easy to tap, without looking bigger */
 .dl details { font-size: 14px; color: var(--muted); }
@@ -124,7 +124,7 @@ h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.12; letter-spacing: -.5
 .dl b { color: var(--ink); }
 /* Where the page stops after a download click: below the sticky top bar (53px), with a little space */
 #dl-title, .dl { scroll-margin-top: 75px; }
-/* First-time steps: each step's sentence with its picture under it (marks in neon green) */
+/* Windows warning steps: each step's sentence with its picture under it (marks in neon green) */
 .dl { align-self: start; }
 .dl .steps li { margin: 0 0 14px; }
 .dl .steps li span { display: block; margin-bottom: 6px; color: var(--ink); }
@@ -351,17 +351,7 @@ figure { margin: 0; }
         <div class="dl">
           <a class="btn primary" href="https://github.com/jrosprs7/nerdy-pdf/releases/latest/download/Nerdy-PDF-Mac.dmg"><svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>Download for Mac</a>
           <p class="req">macOS 13 or newer, Apple Silicon and Intel</p>
-          <details open>
-            <summary>First time on a Mac?</summary>
-            <ol class="steps">
-              <li><span>The Mac says “Nerdy PDF.app” Not Opened. Click <b>Done</b>.</span>
-                <img src="images/steps-mac-1.webp" width="1080" height="960" loading="lazy" alt="The Mac message: Nerdy PDF.app Not Opened, with the Done button marked."></li>
-              <li><span>Open <b>System Settings ▸ Privacy &amp; Security</b> and click <b>Open Anyway</b>.</span>
-                <img src="images/steps-mac-2.svg" width="480" height="320" loading="lazy" alt="System Settings with Privacy and Security selected and the Open Anyway button marked."></li>
-              <li><span>Enter your password or use Touch ID. Only once.</span>
-                <img src="images/steps-mac-3.svg" width="480" height="320" loading="lazy" alt="The Mac asks for your password or Touch ID."></li>
-            </ol>
-          </details>
+          <p class="first-time">First time: drag it to Applications, open&nbsp;it, and click <b>Open</b> when the Mac asks.</p>
         </div>
       </div>
     </div>
@@ -420,7 +410,7 @@ figure { margin: 0; }
 <script>
   // On a phone the install steps are folded: nobody installs there. A click on a download opens them.
   if (innerWidth < 700) document.querySelectorAll("#download details").forEach(function (d) { d.open = false; });
-  // Download click: the link downloads as usual, and the page also goes down to the steps for that system.
+  // Download click: the link downloads as usual, and the page also goes down to that system's card and its steps.
   // Cards side by side: to the "Get Nerdy PDF" heading (its own buttons are in view already, so they don't move the page).
   // Cards stacked (phone): to the clicked system's card. Smooth or not comes from scroll-behavior on html (reduced motion).
   // Safari cancels pictures that are still loading when a download starts: the rest of the pictures load right after the
@@ -434,7 +424,8 @@ figure { margin: 0; }
         if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         var card = Array.prototype.find.call(cards, function (c) { return c.querySelector("a.btn").href === btn.href; });
         if (!card) return;
-        card.querySelector("details").open = true;
+        var steps = card.querySelector("details"); // the Mac card has none: the Mac app is notarized, so the Mac only asks once
+        if (steps) steps.open = true;
         var stacked = cards[1].offsetTop > cards[0].offsetTop;
         // After the click is done, so the download starts first.
         setTimeout(function () {
