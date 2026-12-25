@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenBible: offline Bible study for English, Greek and Hebrew</title>
-<meta name="description" content="A free Bible study app for Windows and Mac. Click any word for Greek and Hebrew lexicons, read original texts side by side, and keep study notes in sync offline.">
+<title>OpenBible: offline Bible study, languages, and live teaching</title>
+<meta name="description" content="A fast, lightweight, 100% offline-first Bible study app for everyday readers, pastors, teachers, and students of Biblical Greek, Hebrew, and Aramaic.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="images/icon.webp" type="image/webp">
 <link rel="canonical" href="https://studio.surbeeapp.com/openbible/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Surbee Studio">
-<meta property="og:title" content="OpenBible: offline Bible study for English, Greek and Hebrew">
-<meta property="og:description" content="A free Bible study app for Windows and Mac. Offline Greek and Hebrew lexicons, parallel original texts, synced study notes, and calm reading themes.">
+<meta property="og:title" content="OpenBible: offline Bible study, languages, and live teaching">
+<meta property="og:description" content="A fast, lightweight, 100% offline-first Bible study suite with 66-book reverse interlinear, 7 lexicons, offline atlas, classroom teaching mode, and projector stage.">
 <meta property="og:url" content="https://studio.surbeeapp.com/openbible/">
 <meta property="og:image" content="https://studio.surbeeapp.com/openbible/images/icon.webp">
 <meta property="og:image:alt" content="The OpenBible logo: a white lamb standing on grass, on a warm red-orange square.">
@@ -27,39 +27,289 @@
 </script>
 <link rel="stylesheet" href="/studio.css">
 <style>
-/* Only this page: the app-page parts of the Surbee Studio pages (header icon, hero, features, download, footer). */
+/* OpenBible page styles, built strictly on studio.css tokens. */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .no-grain { position: relative; z-index: 9001; }
+
+/* Header navigation */
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand img { width: 30px; height: 30px; border-radius: var(--radius-btn); }
-.top-dl { font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--radius-btn); }
+.top-nav { display: flex; align-items: center; gap: 4px; }
+.top-dl { font-size: 14px; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--radius-btn); white-space: nowrap; }
 .top-dl:hover { color: var(--ink); background: var(--accentTint); }
+@media (max-width: 720px) {
+  .top-nav .hide-sm { display: none; }
+}
 
-.hero { padding: 64px 0 52px; }
-.hero .icon { width: 104px; height: 104px; border-radius: 22px; margin: 0 auto 22px; box-shadow: var(--shadow-logo); }
-.hero h1 { margin: 0 auto 14px; max-width: 18ch; }
-.hero .lead { margin: 0 auto 28px; }
+/* Hero */
+.hero { padding: 56px 0 48px; }
+.hero .icon { width: 96px; height: 96px; border-radius: 21px; margin: 0 auto 18px; box-shadow: var(--shadow-logo); }
+.eyebrow {
+  display: inline-block;
+  font-size: 13px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line);
+  border-radius: var(--radius-pop); padding: 5px 14px; margin: 0 auto 18px;
+}
+.hero h1 { margin: 0 auto 14px; max-width: 20ch; text-wrap: balance; }
+.hero .lead { margin: 0 auto 26px; max-width: 38em; }
 .hero .cta { margin-top: 0; }
 .btn { gap: 8px; }
 .btn svg { width: 17px; height: 17px; flex: none; }
 .btn svg.os { width: 14px; height: 14px; margin-top: -2px; }
 .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.fine a { color: var(--ink); text-underline-offset: 2px; }
 
+/* Metrics & trust strip */
+.metrics {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 34px auto 0; max-width: 860px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop);
+  overflow: hidden; text-align: left;
+}
+.metric { padding: 16px 18px; border-top: 1px solid var(--line); }
+.metric:nth-child(1), .metric:nth-child(2) { border-top: 0; }
+.metric:nth-child(even) { border-left: 1px solid var(--line); }
+.metric strong { display: block; font-size: 22px; line-height: 1.15; letter-spacing: -.3px; color: var(--ink); }
+.metric span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+.tech-bar {
+  max-width: 860px; margin: 12px auto 0; font-size: 13.5px; color: var(--muted); text-align: center;
+}
+@media (min-width: 720px) {
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metric { border-top: 0; border-left: 1px solid var(--line); }
+  .metric:first-child { border-left: 0; }
+}
+
+/* Shared section rhythm */
 .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
-.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: center; padding: 44px 0; }
-.feature h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 10px; }
-.feature p { margin: 0; color: var(--muted); font-size: 18px; }
-.feature p b { color: var(--ink); font-weight: 600; }
-.shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-pop); overflow: hidden; background: var(--panel); box-shadow: var(--shadow-float); }
+.sec { padding: 54px 0; scroll-margin-top: 64px; }
+.sec-head { max-width: 66ch; margin: 0 auto 28px; text-align: center; }
+.sec-kicker {
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .9px;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 8px;
+}
+.sec-head h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.16; letter-spacing: -.35px; margin: 0 0 10px; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 18px; }
 
-.also { padding-top: 30px; padding-bottom: 34px; text-align: center; color: var(--muted); font-size: 16px; margin: 0 auto; }
-.also b { color: var(--ink); font-weight: 600; }
+/* Tabbed feature showcase */
+.tablist-wrap { display: flex; justify-content: center; margin: 0 0 24px; }
+.tablist {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  padding: 5px; background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius-pop);
+}
+.tab-btn {
+  font: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted);
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-btn);
+  padding: 8px 15px; cursor: pointer;
+}
+.tab-btn:hover { color: var(--ink); background: var(--accentTint); }
+.tab-btn[aria-selected="true"] {
+  background: var(--accent); color: var(--onAccent); border-color: var(--accent);
+}
+.tab-panel[hidden] { display: none; }
 
-#download { padding: 52px 0 60px; }
-#download h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -.3px; margin: 0 0 24px; text-align: center; }
-.downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 760px; margin: 0 auto; }
-.dl { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop); padding: 20px; display: flex; flex-direction: column; gap: 10px; align-self: start; }
+.showcase-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start;
+}
+.shot {
+  margin: 0; border: 1px solid var(--line); border-radius: var(--radius-pop);
+  overflow: hidden; background: var(--panel); box-shadow: var(--shadow-float);
+}
+.shot figcaption {
+  padding: 10px 14px; font-size: 13.5px; color: var(--muted);
+  background: var(--panel2); border-top: 1px solid var(--line); line-height: 1.4;
+}
+.cards-2 {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+}
+.fcard {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop);
+  padding: 18px 20px;
+}
+.fcard h3 { font-size: 17px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.1px; }
+.fcard p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+.fcard p b, .fcard li b { color: var(--ink); font-weight: 600; }
+
+.pill-strip {
+  margin-top: 16px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius-pop); padding: 16px 20px;
+}
+.pill-strip-label {
+  font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .7px;
+  color: var(--muted); margin: 0 0 10px;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.pills li {
+  font-size: 13.5px; color: var(--ink); background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px;
+}
+.kbd {
+  display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.2; padding: 2px 6px; border-radius: 5px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--ink);
+  vertical-align: 1px;
+}
+
+@media (min-width: 720px) {
+  .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .showcase-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 28px; }
+  .showcase-grid > .shot { position: sticky; top: 72px; }
+  .showcase-grid .cards-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Dedicated highlight: Classroom Teaching & Church Projector */
+.teach-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px;
+}
+.teach-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop);
+  padding: 26px; box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 14px;
+}
+.teach-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; }
+.teach-card h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.2px; margin: 0; }
+.teach-card > p { margin: 0; color: var(--muted); font-size: 16.5px; }
+.teach-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.teach-list li {
+  padding-top: 10px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--muted); line-height: 1.5;
+}
+.teach-list li strong, .teach-list li b { color: var(--ink); font-weight: 600; }
+.code-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 5px; padding: 2px 7px; color: var(--ink); word-break: break-all;
+}
+@media (min-width: 820px) {
+  .teach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Interactive Theme & Typography Preview */
+.theme-studio {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start;
+}
+.preview-box {
+  border: 1px solid var(--line); border-radius: var(--radius-pop);
+  background: var(--panel); box-shadow: var(--shadow-float); overflow: hidden;
+}
+.preview-controls {
+  padding: 16px 18px; background: var(--panel2); border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctrl-label {
+  font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--muted); margin-right: 4px; min-width: 58px;
+}
+.swatch-btn {
+  font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
+}
+.swatch-btn:hover { border-color: var(--accent); }
+.swatch-btn[aria-pressed="true"] {
+  background: var(--accent); color: var(--onAccent); border-color: var(--accent); font-weight: 600;
+}
+.accent-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.accent-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid rgba(128,128,128,.4);
+}
+/* Scoped preview surface demonstrating OpenBible's 7 in-app themes & 5 accents */
+.sample-page {
+  --ob-bg: #f8f5ef; --ob-fg: #1d1a16; --ob-muted: #6c6459; --ob-rule: #e3dcd0; --ob-accent: #c8523b;
+  background: var(--ob-bg); color: var(--ob-fg); padding: 26px 24px 24px;
+}
+.sample-page[data-ob-theme="crisp"] { --ob-bg: #ffffff; --ob-fg: #141414; --ob-muted: #5c5c5c; --ob-rule: #e4e4e2; }
+.sample-page[data-ob-theme="paper"] { --ob-bg: #f8f5ef; --ob-fg: #1d1a16; --ob-muted: #6c6459; --ob-rule: #e3dcd0; }
+.sample-page[data-ob-theme="sepia"] { --ob-bg: #f3e9d6; --ob-fg: #2b2116; --ob-muted: #725f49; --ob-rule: #dcccb0; }
+.sample-page[data-ob-theme="pure-ink"] { --ob-bg: #f7f7f5; --ob-fg: #0e0e0e; --ob-muted: #4b4b48; --ob-rule: #d5d5d0; }
+.sample-page[data-ob-theme="graphite"] { --ob-bg: #262729; --ob-fg: #ecece8; --ob-muted: #a6a7a3; --ob-rule: #3a3b3e; }
+.sample-page[data-ob-theme="night"] { --ob-bg: #15171b; --ob-fg: #e7e6e1; --ob-muted: #989aa0; --ob-rule: #282b31; }
+.sample-page[data-ob-theme="amoled"] { --ob-bg: #000000; --ob-fg: #f0f0ec; --ob-muted: #9a9a95; --ob-rule: #222222; }
+
+.sample-page[data-ob-accent="coral"] { --ob-accent: #c8523b; }
+.sample-page[data-ob-accent="ink"] { --ob-accent: #181818; }
+.sample-page[data-ob-accent="amber"] { --ob-accent: #b77514; }
+.sample-page[data-ob-accent="teal"] { --ob-accent: #1c7c77; }
+.sample-page[data-ob-accent="blue"] { --ob-accent: #2563ad; }
+.sample-page[data-ob-theme="graphite"][data-ob-accent="ink"],
+.sample-page[data-ob-theme="night"][data-ob-accent="ink"],
+.sample-page[data-ob-theme="amoled"][data-ob-accent="ink"] { --ob-accent: #e5e5e0; }
+.sample-page[data-ob-theme="graphite"][data-ob-accent="coral"],
+.sample-page[data-ob-theme="night"][data-ob-accent="coral"],
+.sample-page[data-ob-theme="amoled"][data-ob-accent="coral"] { --ob-accent: #e67c66; }
+.sample-page[data-ob-theme="graphite"][data-ob-accent="amber"],
+.sample-page[data-ob-theme="night"][data-ob-accent="amber"],
+.sample-page[data-ob-theme="amoled"][data-ob-accent="amber"] { --ob-accent: #e0a63b; }
+.sample-page[data-ob-theme="graphite"][data-ob-accent="teal"],
+.sample-page[data-ob-theme="night"][data-ob-accent="teal"],
+.sample-page[data-ob-theme="amoled"][data-ob-accent="teal"] { --ob-accent: #4db8b1; }
+.sample-page[data-ob-theme="graphite"][data-ob-accent="blue"],
+.sample-page[data-ob-theme="night"][data-ob-accent="blue"],
+.sample-page[data-ob-theme="amoled"][data-ob-accent="blue"] { --ob-accent: #68a3eb; }
+
+.sample-meta {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: 12.5px; color: var(--ob-muted); padding-bottom: 12px; border-bottom: 1px solid var(--ob-rule);
+}
+.sample-sec-title {
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700;
+  color: var(--ob-accent); margin: 16px 0 6px;
+}
+.sample-sec-title[hidden] { display: none; }
+.sample-en {
+  font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.65; margin: 12px 0 14px;
+}
+.sample-en .vnum { font-family: var(--ui); font-size: 12px; font-weight: 700; color: var(--ob-accent); vertical-align: super; margin-right: 3px; }
+.sample-en .hl { border-bottom: 2px solid var(--ob-accent); padding-bottom: 1px; }
+.sample-langs {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+  padding-top: 14px; border-top: 1px solid var(--ob-rule);
+}
+.sample-lang-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+.sample-lang-tag { font-size: 12px; font-weight: 600; color: var(--ob-muted); text-transform: uppercase; letter-spacing: .5px; }
+.sample-grk { font-family: "Palatino Linotype", "Book Antiqua", "Times New Roman", serif; font-size: 18.5px; line-height: 1.5; }
+.sample-heb { font-family: "Times New Roman", serif; font-size: 23px; line-height: 1.5; direction: rtl; unicode-bidi: isolate; }
+.sample-foot {
+  margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--ob-rule);
+  font-size: 13px; color: var(--ob-muted); display: flex; flex-wrap: wrap; gap: 6px 14px;
+}
+.sample-foot strong { color: var(--ob-accent); font-weight: 600; }
+
+.theme-side { display: grid; gap: 14px; }
+.theme-side .shot { box-shadow: none; }
+@media (min-width: 900px) {
+  .theme-studio { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 26px; }
+}
+
+/* Daily Verse + Mobile band */
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.panel-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop);
+  padding: 24px;
+}
+.panel-card h3 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.2px; }
+.panel-card p { margin: 0 0 12px; color: var(--muted); font-size: 16px; }
+.panel-card p:last-child { margin-bottom: 0; }
+.panel-card b { color: var(--ink); font-weight: 600; }
+.status-badge {
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .5px;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--ink); margin-bottom: 10px;
+}
+@media (min-width: 760px) {
+  .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Downloads */
+#download { padding: 54px 0 60px; scroll-margin-top: 64px; }
+#download .sec-head { margin-bottom: 26px; }
+.downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 780px; margin: 0 auto; }
+.dl {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-pop);
+  padding: 22px; display: flex; flex-direction: column; gap: 10px; align-self: start;
+}
 .dl .req { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
 .dl .first-time { margin: 0; color: var(--muted); font-size: 14px; text-align: center; text-wrap: balance; }
 #dl-title, .dl { scroll-margin-top: 75px; }
@@ -71,26 +321,43 @@ html { scroll-behavior: smooth; }
 .dl .steps li { margin: 0 0 14px; }
 .dl .steps li span { display: block; margin-bottom: 6px; color: var(--ink); }
 .dl .steps img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
-
-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-footer img { width: 22px; height: 22px; border-radius: 5px; }
-footer .studio-link { margin-left: auto; color: var(--muted); }
-footer .studio-link:hover { color: var(--ink); }
-
+.release-bar {
+  max-width: 780px; margin: 16px auto 0; padding: 14px 18px;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius-pop);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  font-size: 14px; color: var(--muted);
+}
+.release-bar a { color: var(--ink); font-weight: 600; text-underline-offset: 2px; }
 @media (min-width: 700px) {
   .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 900px) {
-  .feature { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
-  .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
-  .feature.flip > .text { order: 2; }
+
+/* Footer & Open-Data Attribution */
+footer .wrap { display: flex; flex-direction: column; gap: 18px; }
+.foot-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+footer img { width: 22px; height: 22px; border-radius: 5px; }
+footer .studio-link { margin-left: auto; color: var(--muted); }
+footer .studio-link:hover { color: var(--ink); }
+.attribution {
+  padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 13px; line-height: 1.55; color: var(--muted);
 }
+.attribution h2 {
+  font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  color: var(--ink); margin: 0 0 8px;
+}
+.attribution p { margin: 0; }
+.attribution strong { color: var(--ink); font-weight: 600; }
+
 @media (max-width: 600px) {
-  .hero { padding: 40px 0 34px; }
+  .hero { padding: 38px 0 34px; }
   .hero .icon { width: 80px; height: 80px; border-radius: 17px; }
-  .feature { padding: 32px 0; gap: 18px; }
-  .feature p { font-size: 17px; }
+  .sec { padding: 40px 0; }
+  .sec-head p { font-size: 16.5px; }
   .cta .btn { width: 100%; }
+  .teach-card, .panel-card { padding: 20px; }
+  .sample-page { padding: 20px 18px; }
+  .sample-en { font-size: 18.5px; }
 }
 </style>
 <script defer src="/analytics.js"></script>
@@ -100,7 +367,12 @@ footer .studio-link:hover { color: var(--ink); }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/icon.webp" alt="" width="30" height="30">OpenBible</a>
-    <a class="top-dl" href="#download">Download</a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a class="top-dl hide-sm" href="#features">Features</a>
+      <a class="top-dl hide-sm" href="#teaching">Teaching</a>
+      <a class="top-dl hide-sm" href="#themes">Themes</a>
+      <a class="top-dl" href="#download">Download</a>
+    </nav>
     <button class="theme-btn" id="theme-btn" type="button" title="Light or dark page">☀</button>
   </div>
 </header>
@@ -108,9 +380,10 @@ footer .studio-link:hover { color: var(--ink); }
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <img class="icon" src="images/icon.webp" alt="The OpenBible logo: a white lamb standing on grass, on a warm red-orange square." width="104" height="104">
-      <h1>Read Scripture closely, in English, Greek and Hebrew.</h1>
-      <p class="lead">A free Bible study app for Windows and Mac. Click any word for Greek and Hebrew lexicons, read original texts side by side, and keep study notes in sync.</p>
+      <img class="icon" src="images/icon.webp" alt="The OpenBible logo: a white lamb standing on grass, on a warm red-orange square." width="96" height="96">
+      <p class="eyebrow">Desktop v0.1.14 · 100% Offline-First · Open-Licensed Data</p>
+      <h1>Read, study, and teach Scripture offline.</h1>
+      <p class="lead">A fast, lightweight Bible study suite built for everyday readers, pastors, teachers, and students of Biblical Greek, Hebrew, and Aramaic.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/jrosprs7/openbible-releases/releases/latest/download/OpenBible-Setup.exe">
           <svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
@@ -119,70 +392,330 @@ footer .studio-link:hover { color: var(--ink); }
           <svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           Download for Mac</a>
       </div>
-      <p class="fine">Free · Works offline · No account needed · Updates itself</p>
+      <p class="fine">Free · Zero accounts · Zero subscriptions · Signed auto-updates · <a href="https://github.com/jrosprs7/openbible-releases/releases">All releases on GitHub</a></p>
+
+      <div class="metrics no-grain" aria-label="OpenBible highlights">
+        <div class="metric"><strong>16</strong><span>Bundled offline .obmod modules</span></div>
+        <div class="metric"><strong>7</strong><span>Offline lexicons and reading themes</span></div>
+        <div class="metric"><strong>13</strong><span>Built-in workspace presets</span></div>
+        <div class="metric"><strong>Up to 4</strong><span>Resizable synced panes</span></div>
+      </div>
+      <p class="tech-bar">Built with Tauri v2, Rust, React, and local <code>.obmod</code> SQLite modules. Works completely offline, backed by open-licensed scholarly data.</p>
     </div>
   </div>
 
   <hr class="rule">
 
-  <div class="wrap" id="features">
-
-    <section class="feature" aria-labelledby="f1">
-      <div class="text">
-        <h2 id="f1">Instant parsing and offline lexicons</h2>
-        <p>Hover any English, Greek, or Hebrew word to see its original script, Strong's number, and grammar in the <b>Instant Details</b> bar. Click a word to open full entries in the <b>Lexicon</b> panel, including UBS SDBG and SDBH, Abbott-Smith, BDB, STEP, and LSJ.</p>
+  <!-- Interactive Tabbed Showcase: Workspace, Languages, Atlas & Library -->
+  <section class="sec" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Core Study Suite</p>
+        <h2 id="features-title">Everything you need for close reading and exegesis</h2>
+        <p>Switch tabs to explore the multi-pane workspace, biblical-language tools, and expanded offline library and atlas.</p>
       </div>
-      <figure class="shot no-grain">
-        <img src="images/lexicon.webp" width="1024" height="640" alt="OpenBible showing John 1 in English with Word selected, the Instant Details bar at the bottom with Greek parsing for logos, and the UBS SDBG lexicon open on the right.">
-      </figure>
-    </section>
 
-    <section class="feature flip" aria-labelledby="f2">
-      <div class="text">
-        <h2 id="f2">Original texts side by side</h2>
-        <p>Open linked <b>Parallel</b> panes to read BSB English beside the SBL Greek New Testament, the Hebrew and Aramaic Old Testament, or Brenton's Septuagint. Clicking a word highlights every match across all open panes, or turn on <b>Inline Interlinear</b> inside the text.</p>
+      <div class="tablist-wrap">
+        <div class="tablist" role="tablist" aria-label="OpenBible feature pillars">
+          <button class="tab-btn" role="tab" id="tab-study" aria-selected="true" aria-controls="panel-study" type="button">Workspace &amp; Study</button>
+          <button class="tab-btn" role="tab" id="tab-lang" aria-selected="false" aria-controls="panel-lang" tabindex="-1" type="button">Biblical Languages</button>
+          <button class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="panel-library" tabindex="-1" type="button">Atlas &amp; Library</button>
+        </div>
       </div>
-      <figure class="shot no-grain">
-        <img src="images/parallel.webp" width="1024" height="640" loading="lazy" alt="OpenBible displaying John 1 side by side in English and the Greek New Testament, with every occurrence of Word and logos highlighted in both panes.">
-      </figure>
-    </section>
 
-    <section class="feature" aria-labelledby="f3">
-      <div class="text">
-        <h2 id="f3">Study notes that follow your reading</h2>
-        <p>Keep Aquifer Open Study Notes, exegetical notes, TSK cross-references, ISBE Bible Encyclopedia, and Nave's Topical Bible synced in the <b>Notes</b>, <b>Topics</b>, and <b>Refs</b> tabs. Use <b>Compare PDF</b> to open your own PDF commentaries beside Scripture.</p>
+      <!-- TAB 1: WORKSPACE & STUDY -->
+      <div class="tab-panel" id="panel-study" role="tabpanel" aria-labelledby="tab-study">
+        <div class="showcase-grid">
+          <figure class="shot no-grain">
+            <img src="images/parallel.webp" width="1024" height="640" alt="OpenBible displaying John 1 side by side in English and the Greek New Testament, with every occurrence of Word and logos highlighted across both panes.">
+            <figcaption>Linked parallel panes with automatic cross-pane word highlighting and unified navigation.</figcaption>
+          </figure>
+          <div class="cards-2">
+            <article class="fcard">
+              <h3>Continuous reading and 4 text modes</h3>
+              <p>Scroll freely across chapters and books without jarring chapter walls. Switch between <b>Paragraph</b>, <b>Verse-by-Verse</b>, <b>Inline Interlinear</b>, and <b>Original-Language Reader&#8217;s Edition</b> views.</p>
+            </article>
+            <article class="fcard">
+              <h3>Up to 4 panes with one + Add Pane menu</h3>
+              <p>Open up to 4 resizable side-by-side panes: extra translations, Greek/Hebrew/LXX, synced Commentary, dedicated Lexicon, Interactive Maps &amp; Atlas, Topics, Cross-References, Vocabulary, My Notes, Search, or local synced PDFs.</p>
+            </article>
+            <article class="fcard">
+              <h3>Smart Sync and automatic Testament switch</h3>
+              <p>Stay aligned with <b>Eye-Level Smart Sync</b> or <b>Row-Aligned Parallel Grid (Align Rows)</b>. Original-language panes switch automatically between Greek NT (<b>SBLGNT</b>) and Hebrew/Aramaic OT (<b>OSHB</b>) when crossing Testaments.</p>
+            </article>
+            <article class="fcard">
+              <h3>Omnibox, highlights, and Markdown notes</h3>
+              <p>Press <span class="kbd">Ctrl+K</span> to browse all 66 books in one continuous list (<b>All / OT / NT</b>), jump by reference (<code>Jn 3:16</code>), or run live full-text phrase search, with Back/Forward history (<span class="kbd">Alt+←/→</span> and mouse side buttons). Select any phrase or multi-verse span to highlight in 5 colors with right-click editing, write Markdown notes, copy, or send straight to the projector.</p>
+            </article>
+          </div>
+        </div>
+        <div class="pill-strip">
+          <p class="pill-strip-label">13 Built-In Workspace Presets + Custom Saved Layouts &amp; Persisted Window Geometry</p>
+          <ul class="pills">
+            <li>Focus Reading</li>
+            <li>Classic 2-Pane</li>
+            <li>Bible &amp; Lexicon</li>
+            <li>Bible &amp; Commentary</li>
+            <li>Bible &amp; Maps</li>
+            <li>Parallel 50/50</li>
+            <li>Exegesis 3-Column</li>
+            <li>4-Pane Exegesis</li>
+            <li>4-Pane Full Desk</li>
+            <li>Stacked Top/Bottom</li>
+            <li>Original Immersion</li>
+            <li>Interlinear &amp; Notes</li>
+            <li>Custom Layouts</li>
+          </ul>
+        </div>
       </div>
-      <figure class="shot no-grain">
-        <img src="images/study-notes.webp" width="1024" height="640" loading="lazy" alt="OpenBible in Sepia theme showing John 1 on the left and synced Aquifer Open Study Notes for John 1:1 on the right.">
-      </figure>
-    </section>
 
-    <section class="feature flip" aria-labelledby="f4">
-      <div class="text">
-        <h2 id="f4">Calm reading, day or night</h2>
-        <p>Switch between <b>Paper</b>, <b>Sepia</b>, and <b>Night</b> themes, read in <b>Paragraph</b> or <b>Verse</b> mode, and adjust the type to suit your eyes. Every Bible text and lexicon stays on your computer and works without internet.</p>
+      <!-- TAB 2: BIBLICAL LANGUAGES -->
+      <div class="tab-panel" id="panel-lang" role="tabpanel" aria-labelledby="tab-lang" hidden>
+        <div class="showcase-grid">
+          <figure class="shot no-grain">
+            <img src="images/lexicon.webp" width="1024" height="640" loading="lazy" alt="OpenBible showing John 1 in English with Word selected, the Instant Details bar at the bottom with Greek parsing for logos, and the UBS SDBG lexicon open on the right.">
+            <figcaption>Full 66-book reverse interlinear with Instant Details morphology and UBS SDBG Louw&#8211;Nida semantic domains.</figcaption>
+          </figure>
+          <div class="cards-2">
+            <article class="fcard">
+              <h3>Full 66-book reverse interlinear</h3>
+              <p>Word-for-word BSB alignment across the whole Bible, linked to Greek NT (<b>SBLGNT</b> / STEPBible TAGNT) and Hebrew/Aramaic OT (<b>OSHB</b> / STEPBible TAHOT).</p>
+            </article>
+            <article class="fcard">
+              <h3>Cross-pane and split-token hover sync</h3>
+              <p>Hovering a Greek or Hebrew word highlights every matching English piece across open panes &#8212; including discontinuous split phrases &#8212; alongside subtle cognate root-family highlights.</p>
+            </article>
+            <article class="fcard">
+              <h3>Instant Details and full morphology</h3>
+              <p>Use a floating popover or docked bottom bar for original script, transliteration, lemma, Strong&#8217;s number, contextual gloss, and decoded <b>Robinson (Greek)</b> and <b>OSHM (Hebrew/Aramaic)</b> parsing.</p>
+            </article>
+            <article class="fcard">
+              <h3>Word occurrences, Anki export, and hover previews</h3>
+              <p>Explore book-grouped word occurrences with bolded English matches, collapsible per-book groups, and clickable distribution bars. Export <b>Chapter Vocabulary</b> lists to <b>Anki (.tsv)</b> in one click, and hover Scripture references inside lexicons and commentaries to preview verses (optionally with Greek or Hebrew) without losing your place.</p>
+            </article>
+          </div>
+        </div>
+        <div class="pill-strip">
+          <p class="pill-strip-label">7 Bundled Offline Lexicons Included Out of the Box</p>
+          <ul class="pills">
+            <li>UBS SDBG + Louw&#8211;Nida Domain Browser</li>
+            <li>UBS SDBH</li>
+            <li>Abbott-Smith</li>
+            <li>Brown&#8211;Driver&#8211;Briggs (BDB)</li>
+            <li>Liddell&#8211;Scott&#8211;Jones (LSJ)</li>
+            <li>STEPBible TBESG</li>
+            <li>STEPBible TBESH</li>
+          </ul>
+        </div>
       </div>
-      <figure class="shot no-grain">
-        <img src="images/night-mode.webp" width="1024" height="640" loading="lazy" alt="OpenBible in Night theme showing Genesis 1 in clean paragraph layout with subtle section headings and verse numbers.">
-      </figure>
-    </section>
 
-  </div>
+      <!-- TAB 3: ATLAS & LIBRARY -->
+      <div class="tab-panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+        <div class="showcase-grid">
+          <figure class="shot no-grain">
+            <img src="images/study-notes.webp" width="1024" height="640" loading="lazy" alt="OpenBible in Sepia theme showing John 1 on the left and synced Aquifer Open Study Notes for John 1:1 on the right.">
+            <figcaption>Synced study notes, classic commentaries, topical references, and local PDF commentaries beside Scripture.</figcaption>
+          </figure>
+          <div class="cards-2">
+            <article class="fcard">
+              <h3>16 bundled offline .obmod modules</h3>
+              <p>Ships on desktop with BSB Reverse Interlinear, SBLGNT, OSHB, <b>Brenton&#8217;s English Septuagint (LXX)</b>, 7 lexicons, Aquifer Open Study Notes, <b>343,000+ TSK cross-references</b>, <b>ISBE (1915)</b> Bible Encyclopedia, <b>Nave&#8217;s Topical Bible</b>, and the Offline Atlas.</p>
+            </article>
+            <article class="fcard">
+              <h3>Multi-source Library Manager</h3>
+              <p>Download world-language Bible translations from <b>fetch.bible</b>, <b>HelloAO</b>, and <b>getBible</b>, plus local synced PDF support for your own reference books and commentaries.</p>
+            </article>
+            <article class="fcard">
+              <h3>Classic verse-by-verse commentaries</h3>
+              <p>Install the complete <b>66-book Jamieson&#8211;Fausset&#8211;Brown (JFB)</b> commentary via CrossWire SWORD, alongside John Calvin, Keil &amp; Delitzsch, Matthew Henry, Adam Clarke, John Gill, Barnes, Geneva Notes, Catena Aurea, and more.</p>
+            </article>
+            <article class="fcard">
+              <h3>Interactive Offline Atlas &amp; verified Study Packs</h3>
+              <p>Explore <b>1,335 OpenBible.info places</b>, <b>8,707 verse links</b>, <b>8 curated biblical journey routes</b>, Natural Earth coastlines and rivers, and <b>15 high-resolution Biblica Open Bible Maps</b>. Modular on-demand <code>.obmod</code> Study Packs are SHA-256 and SQLite verified.</p>
+            </article>
+          </div>
+        </div>
+        <div class="pill-strip">
+          <p class="pill-strip-label">Included Study &amp; Reference Modules</p>
+          <ul class="pills">
+            <li>BSB 66-Book Reverse Interlinear</li>
+            <li>SBLGNT &amp; OSHB</li>
+            <li>Brenton&#8217;s LXX</li>
+            <li>7 Lexicons</li>
+            <li>Aquifer Open Study Notes</li>
+            <li>343,000+ TSK Cross-References</li>
+            <li>ISBE (1915)</li>
+            <li>Nave&#8217;s Topical Bible</li>
+            <li>Offline Atlas &amp; 15 Biblica Maps</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <hr class="rule">
 
-  <p class="also wrap"><b>Also:</b> chapter vocabulary and Anki export · lemma and grammar search · personal notes and highlights · verse projector mode · Ctrl+K verse jump</p>
+  <!-- Dedicated Highlight: Classroom Teaching Mode & Church Projector / Livestream Stage -->
+  <section class="sec" id="teaching" aria-labelledby="teaching-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Live Teaching &amp; Presentation</p>
+        <h2 id="teaching-title">Built for classrooms, pulpits, and livestreams</h2>
+        <p>Move straight from preparation to teaching without rebuilding slides or losing your study layout.</p>
+      </div>
+
+      <div class="teach-grid">
+        <article class="teach-card no-grain">
+          <div class="teach-top">
+            <h3>Classroom Teaching Mode</h3>
+            <span class="kbd">Ctrl+Shift+T</span>
+          </div>
+          <p>A non-destructive presentation view designed for screen-sharing, small-group Bible studies, and seminary lectures.</p>
+          <ul class="teach-list">
+            <li><b>Unified zoom up to 400%:</b> Scale Scripture and original languages together from the toolbar or with <span class="kbd">Ctrl +</span>, <span class="kbd">Ctrl -</span>, and <span class="kbd">Ctrl 0</span>.</li>
+            <li><b>Verse Spotlight:</b> Focus listeners on the exact verse or clause you are explaining while muting surrounding text.</li>
+            <li><b>Translucent Spotlight Cursor:</b> Zero-lag pointer highlight with customizable colors, sizes, and intensity using blend-mode rendering so text stays crisp underneath.</li>
+            <li><b>Non-destructive exit:</b> Leave Teaching Mode and OpenBible restores your exact panes, zoom, and study position.</li>
+          </ul>
+        </article>
+
+        <article class="teach-card no-grain">
+          <div class="teach-top">
+            <h3>Projector &amp; OBS Livestream Stage</h3>
+            <span class="code-chip">http://127.0.0.1:17420/stage</span>
+          </div>
+          <p>Send any verse or selected passage straight from your study desk to a congregation screen or broadcast feed.</p>
+          <ul class="teach-list">
+            <li><b>Three output targets:</b> Drive a secondary display with a native stage window, run single-screen fullscreen, or connect an embedded <b>OBS Browser Source</b> locally.</li>
+            <li><b>6 stage themes &amp; overlays:</b> Includes <b>Chroma Key Green</b> and <b>Transparent Alpha</b> for broadcast overlays, plus a <b>Lower-Third</b> layout and custom backgrounds.</li>
+            <li><b>Live navigation:</b> Jump on the fly with a 3-column Book / Chapter / Verse picker and advance verses with a presentation clicker or keyboard controls.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <hr class="rule">
 
+  <!-- Interactive Themes, Precision Typography & Daily Reading -->
+  <section class="sec" id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Typography &amp; Comfort</p>
+        <h2 id="themes-title">Seven reading themes, fine-grained type controls</h2>
+        <p>Try the seven reading themes, five adaptive accent colors, and script display options below.</p>
+      </div>
+
+      <div class="theme-studio">
+        <div class="preview-box no-grain">
+          <div class="preview-controls">
+            <div class="ctrl-row" role="group" aria-label="Reading theme">
+              <span class="ctrl-label">Theme</span>
+              <button class="swatch-btn" type="button" data-theme-pick="crisp" aria-pressed="false">Crisp White</button>
+              <button class="swatch-btn" type="button" data-theme-pick="paper" aria-pressed="true">Paper</button>
+              <button class="swatch-btn" type="button" data-theme-pick="sepia" aria-pressed="false">Sepia</button>
+              <button class="swatch-btn" type="button" data-theme-pick="pure-ink" aria-pressed="false">Pure Ink</button>
+              <button class="swatch-btn" type="button" data-theme-pick="graphite" aria-pressed="false">Graphite</button>
+              <button class="swatch-btn" type="button" data-theme-pick="night" aria-pressed="false">Night</button>
+              <button class="swatch-btn" type="button" data-theme-pick="amoled" aria-pressed="false">AMOLED</button>
+            </div>
+            <div class="ctrl-row" role="group" aria-label="Accent color">
+              <span class="ctrl-label">Accent</span>
+              <button class="swatch-btn accent-btn" type="button" data-accent-pick="coral" aria-pressed="true"><span class="accent-dot" style="background:#c8523b"></span>Coral</button>
+              <button class="swatch-btn accent-btn" type="button" data-accent-pick="ink" aria-pressed="false"><span class="accent-dot" style="background:#202020"></span>Ink</button>
+              <button class="swatch-btn accent-btn" type="button" data-accent-pick="amber" aria-pressed="false"><span class="accent-dot" style="background:#b77514"></span>Amber</button>
+              <button class="swatch-btn accent-btn" type="button" data-accent-pick="teal" aria-pressed="false"><span class="accent-dot" style="background:#1c7c77"></span>Teal</button>
+              <button class="swatch-btn accent-btn" type="button" data-accent-pick="blue" aria-pressed="false"><span class="accent-dot" style="background:#2563ad"></span>Blue</button>
+            </div>
+            <div class="ctrl-row" role="group" aria-label="Hebrew pointing and headings">
+              <span class="ctrl-label">Script</span>
+              <button class="swatch-btn" type="button" data-heb-pick="full" aria-pressed="true">Hebrew: Full</button>
+              <button class="swatch-btn" type="button" data-heb-pick="vowels" aria-pressed="false">Vowels</button>
+              <button class="swatch-btn" type="button" data-heb-pick="unpointed" aria-pressed="false">Unpointed</button>
+              <button class="swatch-btn" type="button" id="toggle-headings" aria-pressed="true">Section titles</button>
+            </div>
+          </div>
+
+          <div class="sample-page" id="sample-page" data-ob-theme="paper" data-ob-accent="coral">
+            <div class="sample-meta">
+              <span>John 1:1 &amp; Genesis 1:1 &#8212; Live Theme Preview</span>
+              <span id="sample-theme-label">Paper · Coral</span>
+            </div>
+            <div class="sample-sec-title" id="sample-sec-title">The Beginning</div>
+            <p class="sample-en"><span class="vnum">1</span>In the beginning was the <span class="hl">Word</span>, and the Word was with God, and the Word was God.</p>
+            <div class="sample-langs">
+              <div class="sample-lang-row">
+                <span class="sample-lang-tag">Greek (SBLGNT)</span>
+                <span class="sample-grk">Ἐν ἀρχῇ ἦν ὁ <span class="hl">λόγος</span>, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν</span>
+              </div>
+              <div class="sample-lang-row">
+                <span class="sample-lang-tag">Hebrew (OSHB)</span>
+                <span class="sample-heb" id="sample-heb" lang="he">בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ</span>
+              </div>
+            </div>
+            <div class="sample-foot">
+              <span><strong>λόγος</strong> G3056 · N-NSM · &#8220;word&#8221;</span>
+              <span>Per-pane <b>Aa</b> popover &amp; Preferences (<span class="kbd">Ctrl+,</span>)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-side">
+          <figure class="shot no-grain">
+            <img src="images/night-mode.webp" width="1024" height="640" loading="lazy" alt="OpenBible in Night theme showing Genesis 1 in clean paragraph layout with subtle section headings and verse numbers.">
+            <figcaption>Night theme in distraction-free paragraph mode with subtle section headings.</figcaption>
+          </figure>
+          <article class="fcard">
+            <h3>Independent typography per script</h3>
+            <p>Tune font, size, line spacing, margins, and alignment separately for English (<b>Literata</b>, <b>Cardo</b>, <b>Sans</b>), Greek (<b>Gentium</b>, <b>Cardo</b>, <b>Serif</b>), and Hebrew (<b>Frank Ruhl</b>, <b>SBL Hebrew</b>, <b>Classic</b>, with <b>Full</b>, <b>Vowels</b>, or <b>Unpointed</b> marks). Adjust any pane from its <b>Aa</b> quick format popover, toggle section titles in one click, or open the <b>Unified Preferences</b> modal (<span class="kbd">Ctrl+,</span>).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- Daily Verse & Mobile Ready (In Progress) -->
+  <section class="sec" id="daily-mobile" aria-labelledby="daily-mobile-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Everyday Habits &amp; What&#8217;s Next</p>
+        <h2 id="daily-mobile-title">Offline daily reading and mobile in development</h2>
+      </div>
+      <div class="two-col">
+        <article class="panel-card">
+          <span class="status-badge">Included Offline</span>
+          <h3>Offline Verse of the Day</h3>
+          <p>A curated 366-day passage schedule resolved completely locally from any translation you have installed &#8212; no internet connection or remote feed required.</p>
+          <p>Includes optional daily native notifications and a focused <b>Daily Verse</b> card and modal that jumps straight into the surrounding chapter for context.</p>
+        </article>
+        <article class="panel-card">
+          <span class="status-badge">In Active Development · Android &amp; iOS</span>
+          <h3>Mobile Experience (Coming Soon)</h3>
+          <p>A touch-first responsive mobile shell is actively being built for Android and iOS, featuring a 4-tab bottom bar (<b>Read</b>, <b>Daily</b>, <b>Study</b>, <b>More</b>) and a bottom-sheet word inspector.</p>
+          <p>Designed around a compact <b>~7.7 MB</b> 66-book BSB starter bundle with modular on-demand Study Packs so you install only the translations, lexicons, and maps you need.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- Downloads -->
   <section id="download" aria-labelledby="dl-title">
     <div class="wrap">
-      <h2 id="dl-title">Get OpenBible</h2>
+      <div class="sec-head">
+        <p class="sec-kicker">Desktop Release v0.1.14</p>
+        <h2 id="dl-title">Get OpenBible</h2>
+        <p>Free to download and use offline, with no account and built-in signed auto-updates.</p>
+      </div>
       <div class="downloads">
         <div class="dl">
           <a class="btn primary" href="https://github.com/jrosprs7/openbible-releases/releases/latest/download/OpenBible-Setup.exe"><svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Download for Windows</a>
-          <p class="req">Windows 10 or 11, 64-bit</p>
-          <details open>
+          <p class="req">Windows 10 or 11, 64-bit · Signed installer <b>OpenBible-Setup.exe</b></p>
+          <p class="first-time">Includes built-in signed auto-updates and all 16 bundled offline modules.</p>
+          <details>
             <summary>Windows shows a warning?</summary>
             <ol class="steps">
               <li><span>Click <b>More info</b>.</span>
@@ -194,9 +727,13 @@ footer .studio-link:hover { color: var(--ink); }
         </div>
         <div class="dl">
           <a class="btn primary" href="https://github.com/jrosprs7/openbible-releases/releases/latest/download/OpenBible-macos-universal.dmg"><svg class="os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>Download for Mac</a>
-          <p class="req">macOS 11 or newer, Apple Silicon and Intel</p>
+          <p class="req">macOS 11 or newer · Apple Silicon and Intel</p>
           <p class="first-time">First time: drag it to Applications, open&nbsp;it, and click <b>Open</b> when the Mac asks.</p>
         </div>
+      </div>
+      <div class="release-bar">
+        <span>Current desktop release: <b>v0.1.14</b> · Cross-platform desktop and native Android/iOS apps in active development.</span>
+        <a href="https://github.com/jrosprs7/openbible-releases/releases">View all releases on GitHub &rarr;</a>
       </div>
     </div>
   </section>
@@ -204,20 +741,113 @@ footer .studio-link:hover { color: var(--ink); }
 
 <footer>
   <div class="wrap">
-    <img src="images/icon.webp" alt="" width="22" height="22">
-    <span>OpenBible · free to download and use</span>
-    <a class="studio-link" href="/">More from Surbee Studio</a>
+    <div class="foot-top">
+      <img src="images/icon.webp" alt="" width="22" height="22">
+      <span>OpenBible · free to download and use</span>
+      <a class="studio-link" href="/">More from Surbee Studio</a>
+    </div>
+    <div class="attribution">
+      <h2>Open-Data Attribution</h2>
+      <p>
+        <strong>Berean Standard Bible (BSB)</strong> — CC0 Public Domain.
+        <strong>STEPBible</strong> (TAGNT, TAHOT, TBESG, TBESH) — CC BY 4.0.
+        <strong>SBLGNT</strong> &amp; <strong>OSHB</strong> — open scholarly editions.
+        <strong>UBS Dictionaries</strong> (SDBG, SDBH) &amp; <strong>Aquifer Open Study Notes</strong> — CC BY-SA 4.0.
+        <strong>Abbott-Smith</strong>, <strong>LSJ</strong>, <strong>BDB</strong>, <strong>Brenton&#8217;s Septuagint (LXX)</strong>, <strong>ISBE (1915)</strong>, <strong>Nave&#8217;s Topical Bible</strong>, <strong>TSK Cross-References</strong>, &amp; <strong>Jamieson&#8211;Fausset&#8211;Brown (JFB)</strong> — public domain and open scholarly editions.
+        <strong>OpenBible.info</strong> — CC BY 4.0.
+        <strong>Natural Earth</strong> — public domain.
+        <strong>Biblica Open Bible Maps</strong> — CC BY-SA 4.0.
+      </p>
+    </div>
   </div>
 </footer>
 
 <script>
-  // On a phone the install steps are folded: nobody installs there. A click on a download opens them.
-  if (innerWidth < 700) document.querySelectorAll("#download details").forEach(function (d) { d.open = false; });
-  // Download click: the link downloads as usual, and the page also goes down to that system's card and its steps.
-  // Cards side by side: to the "Get OpenBible" heading (its own buttons are in view already, so they don't move the page).
-  // Cards stacked (phone): to the clicked system's card. Smooth or not comes from scroll-behavior on html (reduced motion).
-  // Safari cancels pictures that are still loading when a download starts: the rest of the pictures load right after the
-  // page, and any that are cancelled after a click are loaded again.
+  // Feature pillar tabs (keyboard + click accessible)
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function activate(tab, moveFocus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (moveFocus) tab.focus();
+    }
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { activate(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === "Home") { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === "End") { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+    });
+  })();
+
+  // Interactive 7-theme, 5-accent, Hebrew pointing, and section title preview
+  (function () {
+    var page = document.getElementById("sample-page");
+    var label = document.getElementById("sample-theme-label");
+    var heb = document.getElementById("sample-heb");
+    var secTitle = document.getElementById("sample-sec-title");
+    var toggleHeadings = document.getElementById("toggle-headings");
+    if (!page) return;
+
+    var themeNames = {
+      crisp: "Crisp White", paper: "Paper", sepia: "Sepia", "pure-ink": "Pure Ink",
+      graphite: "Graphite", night: "Night", amoled: "AMOLED"
+    };
+    var accentNames = { coral: "Coral", ink: "Ink", amber: "Amber", teal: "Teal", blue: "Blue" };
+    var hebForms = {
+      full: "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ",
+      vowels: "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+      unpointed: "בראשית ברא אלהים את השמים ואת הארץ"
+    };
+
+    function syncLabel() {
+      var t = page.getAttribute("data-ob-theme");
+      var a = page.getAttribute("data-ob-accent");
+      label.textContent = (themeNames[t] || t) + " · " + (accentNames[a] || a);
+    }
+
+    var themeBtns = document.querySelectorAll("[data-theme-pick]");
+    themeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        page.setAttribute("data-ob-theme", btn.getAttribute("data-theme-pick"));
+        themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        syncLabel();
+      });
+    });
+
+    var accentBtns = document.querySelectorAll("[data-accent-pick]");
+    accentBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        page.setAttribute("data-ob-accent", btn.getAttribute("data-accent-pick"));
+        accentBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        syncLabel();
+      });
+    });
+
+    var hebBtns = document.querySelectorAll("[data-heb-pick]");
+    hebBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var form = btn.getAttribute("data-heb-pick");
+        heb.textContent = hebForms[form] || hebForms.full;
+        hebBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      });
+    });
+
+    toggleHeadings.addEventListener("click", function () {
+      var on = toggleHeadings.getAttribute("aria-pressed") === "true";
+      toggleHeadings.setAttribute("aria-pressed", on ? "false" : "true");
+      secTitle.hidden = on;
+    });
+  })();
+
+  // Download click helper: keep download working and scroll gently to the platform card on phone
   (function () {
     var cards = document.querySelectorAll("#download .dl"), pics = document.querySelectorAll("main img");
     function reload() { pics.forEach(function (img) { if (img.offsetParent && img.complete && !img.naturalWidth) img.src = img.src; }); }
@@ -227,10 +857,7 @@ footer .studio-link:hover { color: var(--ink); }
         if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         var card = Array.prototype.find.call(cards, function (c) { return c.querySelector("a.btn").href === btn.href; });
         if (!card) return;
-        var steps = card.querySelector("details"); // the Mac card has none: the Mac app is notarized, so the Mac only asks once
-        if (steps) steps.open = true;
-        var stacked = cards[1].offsetTop > cards[0].offsetTop;
-        // After the click is done, so the download starts first.
+        var stacked = cards.length > 1 && cards[1].offsetTop > cards[0].offsetTop;
         setTimeout(function () {
           reload();
           [300, 800, 1500, 3000, 6000].forEach(function (ms) { setTimeout(reload, ms); });
